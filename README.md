@@ -60,26 +60,64 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 repo 不含 `site/_data`（19 GB），但**完整重建所需的關鍵資料**放在 Release：
 
 ```
-gliderxc-seed-2026-12.tar.gz   ~307 MB
-├── _data/<hash>/research/dulan/days/2026-09-16/   ← 一份 day payload（15 站共用同一份）
+gliderxc-seed-2026-12.tar.gz   2,593 檔 / 2.29 GB 未壓縮 → 1.53 GB 壓縮
+├── _data/<hash>/catalog/**/*.json                  ← 全部 catalog（工具靠它解析 hash，缺一不可）
+├── _data/<hash>/research/sc/                        ← 賽嘉部署（game/visual/accepted/map-descriptors）
+├── _data/<hash>/research/sc/regions/queimado/       ← 賽嘉主地圖（986 檔，不含 world/ar）
+├── _data/<hash>/research/sc/days/2026-09-16/        ← 賽嘉自己的氣象場與空氣場（856 MB）
+├── _data/<hash>/research/dulan/days/2026-09-16/     ← 15 站共用的 day payload（110 MB，byte-identical）
 │     package.json · weather.json.gz（逐時 3D 風場）· air/*.json.gz（30 塊空氣場）
-├── _data/<hash>/regions/queimado/                 ← 賽嘉主地圖（不含 world/ar）
-│     region.json · height.bin · landcover.bin · hires/* · map/*
-└── _data/<hash>/models/2026-09-16/                ← 每日模型 model.json · tracks.json
+└── _data/<hash>/models/2026-09-16/                  ← model.json · tracks.json
 ```
 
-還原：
+為什麼 15 站只放一份：瘦身時實測證明 **15 站的 day payload 完全 byte-identical**（110 MB × 15 全同）。
+
+## 重建流程
 
 ```powershell
-# 下載 gliderxc-seed-2026-12.tar.gz 後
+# 0) 取得 repo 與種子包
+git clone https://github.com/js0935/GliderXC.git
+cd GliderXC
+gh release download v1.0-seed --pattern "*.tar.gz" -D build
+
+# 1) 還原種子（氣象場、賽嘉測繪、catalog、models）
 node project/tools/restore-seed.mjs build/gliderxc-seed-2026-12.tar.gz
-node project/tools/build-taiwan-maps.mjs          # 從 dem/ 重建 15 站地形
-powershell -File project/apk-project/build-apk.ps1
+
+# 2) 從 dem/*.hgt 重生 15 站地形（height/fino/tiles/distant/visual + catalog + Dt）
+node project/tools/build-taiwan-maps.mjs
+
+# 3) 打包 APK
+$env:ANDROID_HOME = "C:\\Android\\Sdk"
+powershell -NoProfile -ExecutionPolicy Bypass -File project/apk-project/build-apk.ps1
 ```
 
-為什麼這樣就夠：**15 站的 day payload 是 byte-identical**（瘦身時證實，110 MB × 15 全同），
-所以只留一份即可；其餘地形（height／fino／tiles／distant／visual）都能用 `dem/*.hgt` 重新產生。
-唯一無法重生的是氣象場與賽嘉測繪資產，那正是種子包的內容。
+### 重建後的預期結果
+
+| 檢查 | 預期 |
+|---|---|
+| `Dt` 內 `research/<site>/regions/<site>` | 15 組 + 賽嘉 1 組 |
+| 每站 catalog 檔案數 | 203 筆，且**全部存在** |
+| 每站必有 | `region.json`、`height.bin`、`landcover.bin`、`world/fino/fino.json`、`world/distant.json`、`world/overview.bin`、`world/fisico/relevo/index.json` |
+| APK | 約 2.1 GB |
+
+### 已知修過的地雷（重建時若又遇到，就是這幾條）
+
+1. `build-taiwan-maps.mjs` 曾把區域寫到 `research/<site>/regions/queimado`（舊佈局），
+   而 `abertura`/`Dt` 期待 `research/<site>/regions/<site>` → catalog 有 203 筆但檔案全缺。
+   已修正為 `regions/${s.id}`。
+2. `project/site` 是到 `../site` 的 **junction**，git 會沿著它把 19 GB 吃進來 → 已列入 `.gitignore`。
+3. 站點起飛需要舊前綴 `_data/ee864532555238e0c644/.../world/fino/blocos/*.mgf`，
+   打包時**不可**丟棄（丟了手機會因 404 → proxy → 離線失敗而卡住不飛）。
+
+## 驗證狀態
+
+| 項目 | 狀態 |
+|---|---|
+| clone 後不含 `site/_data` | ✅ 實測（1,266 檔）|
+| 種子包還原 | ✅ 實測（2,593 檔 / 2,432 個 hash 目錄）|
+| 賽嘉主地圖檔案完整 | ✅ 986 檔全部存在 |
+| 15 站重建（修正 REGION 路徑後）| ⏳ 待重跑確認 16/16 |
+| APK 可安裝、可飛、可重播 | ✅ 手機實測（16 站、賽嘉＋站點重播）|
 
 ## 授權與聲明
 
