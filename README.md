@@ -116,7 +116,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project/apk-project/build-ap
 | clone 後不含 `site/_data` | ✅ 實測（1,266 檔）|
 | 種子包還原 | ✅ 實測（2,593 檔 / 2,432 個 hash 目錄）|
 | 賽嘉主地圖檔案完整 | ✅ 986 檔全部存在 |
-| 15 站重建（修正 REGION 路徑後）| ⏳ 待重跑確認 16/16 |
+| 15 站重建（修正 REGION 路徑後）| ❌ **0/16**：基礎地形（region/height/landcover/relief，16 檔）都產出且存在，但 `gen-site-fino`／`gen-site-distant` 雖然回報成功（`已寫回 Dt`），`world/fino/fino.json`、`world/distant.json`、`world/tiles/*`、`world/visual/*` **實際沒有落盤**，region catalog 仍是 16 筆 |
 | APK 可安裝、可飛、可重播 | ✅ 手機實測（16 站、賽嘉＋站點重播）|
 
 ## 授權與聲明
