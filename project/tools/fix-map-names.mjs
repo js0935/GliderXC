@@ -1,8 +1,10 @@
 // fix-map-names.mjs — 用每站 game.json 的 map.name 建「分頁標籤 → 站點」對照，
 // 並在 capture 階段攔 click，先把站點記下來（面板重繪時才讀得到）
 import fs from 'node:fs';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const JOGO = `${SITE}/assets/jogo-menu-BYlvFfzl.js`;
 

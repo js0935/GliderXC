@@ -2,8 +2,10 @@
 // 檢查：catalog → game.json → region.json 幾何一致 → height.bin 尺寸/高度 → MGR1 標頭與內容一致 → landcover 尺寸
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);

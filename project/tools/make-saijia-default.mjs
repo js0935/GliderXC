@@ -3,8 +3,10 @@
 // 原本的巴西地圖另存為 `queimado-sc.json`（id `queimado-sc`）。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const A = `${SITE}/assets`;
 const AB = `${A}/abertura-4JUVf9UJ.js`;
 const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;

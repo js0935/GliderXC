@@ -3,8 +3,10 @@
 // 仍是舊網格，引擎在建裁切時報 `Recorte fora da cobertura do solo`。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

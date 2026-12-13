@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const DEM = 'D:/GliderXC/dem/N22E120.hgt';

@@ -1,6 +1,8 @@
 // cmp-days.mjs — 比較 sc 與 sintetico 的 2026-09-16 day 套件是否共用相同檔案內容
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const get = k => {

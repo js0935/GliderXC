@@ -2,7 +2,8 @@
 // 保留：Dt 每個 bucket 的 catalog 目錄、catalog 內所有檔案的 hash 目錄、manifest 根目錄。
 import fs from 'node:fs';
 import path from 'node:path';
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const KEEP_EXTRA = ['ee864532555238e0c644', 'acef862c112de3aa0b68'];

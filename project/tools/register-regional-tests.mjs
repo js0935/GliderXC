@@ -1,7 +1,9 @@
 // register-regional-tests.mjs — 把每個站點的 catalog 雜湊登錄進 manifest 的 regionalTests
 // 引擎的可用地區清單 dO() 只認 manifest.regionalTests 裡列出的 catalogSHA256（santa-catarina 另有硬編碼的 pinned 雜湊）。
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const MAN = `${DATA}/ee864532555238e0c644/manifest.json`;
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');

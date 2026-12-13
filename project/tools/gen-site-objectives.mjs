@@ -1,8 +1,10 @@
 // gen-site-objectives.mjs — 為 16 個起飛場各生一份 objectives（5 項），注入 bundle 的 Cx
 // 資料來源：_sites/<site>/height.bin（主峰）＋ _data 的 region.json（origin）
 import fs from 'node:fs';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const JOGO = `${SITE}/assets/jogo-menu-BYlvFfzl.js`;

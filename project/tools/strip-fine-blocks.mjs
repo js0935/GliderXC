@@ -2,8 +2,10 @@
 // 讓引擎改為從 height.bin 生成地形視覺
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const BUCKET = 'research/sintetico/regions/queimado';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

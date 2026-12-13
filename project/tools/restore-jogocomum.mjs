@@ -1,7 +1,9 @@
 // restore-jogocomum.mjs — 還原 jogo-comum 並重新套用賽嘉變更（oq 任務＋Dt 條目）
 import fs from 'node:fs';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const TARGET = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const RESTORE = 'D:/GliderXC/build/jogo-comum-restore.js';
 

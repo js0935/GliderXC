@@ -1,6 +1,8 @@
 // probe-site.mjs — 單站取樣：原點高度、Vp 起飛點高度、宣告高度、2 km 起伏
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const H20 = h => h.slice(0, 20);
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');

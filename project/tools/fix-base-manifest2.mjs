@@ -1,7 +1,9 @@
 // fix-base-manifest2.mjs — base catalog 的 manifest.json 被 drop-missing 移除了，重建並指向 regions/queimado
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

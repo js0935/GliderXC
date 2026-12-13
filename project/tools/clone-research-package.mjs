@@ -3,8 +3,10 @@
 // 由於檔案內容相同 → 所有檔案 hash 不變 → 不需要複製任何資料檔
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const NEW = process.argv[2] || 'research/sintetico';   // 新套件名（bucket 前綴）
 const SRC = 'research/sc';

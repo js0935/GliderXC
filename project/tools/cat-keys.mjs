@@ -1,6 +1,8 @@
 // cat-keys.mjs — 列出某 bucket 的 catalog 條目（node tools/cat-keys.mjs <bucket>）
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const bucket = process.argv[2];

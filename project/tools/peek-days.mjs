@@ -1,6 +1,8 @@
 // peek-days.mjs — 檢查 base 的 days/models 與當日模型內容（observed.thermals）
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const dtBody = js.match(/Dt=\{([^}]*)\}/)[1];

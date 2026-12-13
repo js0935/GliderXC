@@ -1,7 +1,9 @@
 // drop-missing.mjs — 移除 catalog 中指向不存在檔案的條目（修掉 prune 造成的斷鏈）
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

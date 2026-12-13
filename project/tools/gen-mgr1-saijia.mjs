@@ -1,8 +1,10 @@
 // gen-mgr1-saijia.mjs — 賽嘉地圖：生成 4×3 個 MGR1 瓦片（0..3 × 0..2）並更新索引/目錄
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const AB = `${SITE}/assets/abertura-4JUVf9UJ.js`;
 const BUCKET = 'research/sintetico/regions/queimado';

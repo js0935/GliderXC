@@ -3,8 +3,10 @@
 //       + int16 heights[nx*ny] (公寸) + uint8 covers[nx*ny]
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const PKG = 'research/sintetico';
 const BUCKET = `${PKG}/regions/queimado`;

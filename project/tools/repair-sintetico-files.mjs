@@ -1,7 +1,9 @@
 // repair-sintetico-files.mjs — 重建 sintetico 的客製 region.json 與 game.json（正確內容、正確 hash）
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 

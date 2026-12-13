@@ -1,6 +1,8 @@
 // peek-model.mjs — 印出 base/models/<date>/model.json 的摘要（observed.thermals 等）
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const dtBody = js.match(/Dt=\{([^}]*)\}/)[1];

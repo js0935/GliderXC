@@ -2,9 +2,11 @@
 // 以 cambirela 為範本：available 直飛路線，共用 clone 套件
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
 const A = 'D:/GliderXC/site/assets';
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const ID = 'sintetico';
 const AB = `${A}/abertura-4JUVf9UJ.js`;
 

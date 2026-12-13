@@ -1,8 +1,10 @@
 // set-saijia-origin.mjs — 把 sintetico 地區原點/範圍改為賽嘉，並更新套件 region.json
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const AB = `${SITE}/assets/abertura-4JUVf9UJ.js`;
 const BUCKET = 'research/sintetico/regions/queimado';

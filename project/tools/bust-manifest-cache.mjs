@@ -1,6 +1,8 @@
 // bust-manifest-cache.mjs — 把資料根目錄（Ot 常數）換成新的 hash 目錄，避開 manifest.json 的快取
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const OLD = 'ee864532555238e0c644';

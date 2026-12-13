@@ -2,7 +2,9 @@
 // nN.provider() 用 JSON.stringify(e.thermals.options) === index.perfil 做嚴格比對。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const DIR = `${SITE}/assets`;
 const BUNDLE = `${DIR}/jogo-comum-CwYuAyj0.js`;

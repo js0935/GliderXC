@@ -1,8 +1,10 @@
 // fix-site-names.mjs — 用每站 game.json 的 labels.shortSteps 取出真正的起飛場名稱，
 // 重建 jogo-menu 裡的 __SITE_NAMES（站點偵測用）
 import fs from 'node:fs';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const JOGO = `${SITE}/assets/jogo-menu-BYlvFfzl.js`;
 

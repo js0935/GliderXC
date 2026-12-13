@@ -2,8 +2,10 @@
 // 區域：origin = 賽嘉起飛場 (22.7850N, 120.6550E)，30m 網格，1015×801
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DEM = 'D:/GliderXC/dem/N22E120.hgt';
 const OUT_DIR = `${SITE}/_data/1484296a978175f500cc/research/sintetico/regions/queimado`;
 const BUCKET = 'research/sintetico/regions/queimado';

@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const m = js.match(/(?:`|")research\/sintetico(?:`|"):`([0-9a-f]{64})`/);
 if (!m) { console.log('找不到 top bucket'); process.exit(1); }

@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const LICENSE_RE = /copyright|licen[çc]a|licen[cs]e|©|CC BY|Open-Meteo/i;
 let changed = 0;
 

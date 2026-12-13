@@ -1,7 +1,9 @@
 // revert-legacy.mjs — 把內建地圖還原成原本的 santa-catarina（巴西），讓 App 能正常開
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const AB = `${SITE}/assets/abertura-4JUVf9UJ.js`;

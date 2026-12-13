@@ -1,7 +1,9 @@
 // readd-hires.mjs — 把 hires 放回 catalog（地形載入需要它），並印出 hires.json 規格
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

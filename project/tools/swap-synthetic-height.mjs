@@ -4,8 +4,10 @@
 // 3) 更新 bundle 內 Dt 的 bucket catalog hash
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const PKG = 'research/sintetico';
 const BUCKET = `${PKG}/regions/queimado`;

@@ -1,6 +1,8 @@
 // cat-filter.mjs — 列出 bucket 中符合前綴的條目（node tools/cat-filter.mjs <bucket> <prefix>）
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const [bucket, prefix = ''] = process.argv.slice(2);

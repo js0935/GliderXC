@@ -13,8 +13,10 @@
 // 之後再執行 publish-site-game.mjs 更新 abertura 與 manifest。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const JS = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const AB = `${SITE}/assets/abertura-4JUVf9UJ.js`;

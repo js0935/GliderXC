@@ -2,8 +2,10 @@
 // 表：[分頁名稱(map.name), 起飛場名稱(ramp), 站點 id]
 // click 比對分頁名稱（點下去就知道是哪一站）；DOM 只在地一次載入時用起飛場名稱比對。
 import fs from 'node:fs';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const JOGO = `${SITE}/assets/jogo-menu-BYlvFfzl.js`;
 

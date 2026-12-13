@@ -17,7 +17,7 @@ const OUT = process.argv[3];
 const REVERT = process.argv.includes('--revert');
 if (!SITE || !OUT) { console.error('usage: node apply-site-visual.mjs <site> <visualOutDir> [--revert]'); process.exit(2); }
 
-const ROOT = 'D:/GliderXC';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE_ROOT = `${ROOT}/site`;
 const DATA = `${SITE_ROOT}/_data`;
 const BACKUP = `${ROOT}/build/backup-a3/${SITE}`;

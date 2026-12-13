@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SITE = 'D:/GliderXC/site';
-const DEM_DIR = 'D:/GliderXC/dem';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
+const DEM_DIR = path.join(ROOT, 'dem');
 const A = `${SITE}/assets`;
 const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;
 const AB = `${A}/abertura-4JUVf9UJ.js`;

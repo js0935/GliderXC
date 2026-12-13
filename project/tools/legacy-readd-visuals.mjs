@@ -2,7 +2,9 @@
 // 地形載入需要 world/fino（細部塊）；overview.bin 尺寸綁定舊網格故先不放。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

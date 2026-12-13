@@ -1,8 +1,10 @@
 // add-saijia-task.mjs — 賽嘉任務：oq 新任務 + sintetico 專屬 game.json（新 taskId/missions）
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const A = `${SITE}/assets`;
 const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;
 const BUCKET = 'research/sintetico/regions/queimado';

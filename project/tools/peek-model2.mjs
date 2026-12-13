@@ -1,6 +1,8 @@
 // peek-model2.mjs — 深入看 2026-09-16 的當日模型：observed.thermals 的位置/時間/強度
 import fs from 'node:fs';
-const SITE = 'D:/GliderXC/site';
+import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
 const dtBody = js.match(/Dt=\{([^}]*)\}/)[1];

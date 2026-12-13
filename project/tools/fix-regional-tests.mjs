@@ -7,8 +7,10 @@
 // 再寫回 manifest.regionalTests 與 abertura 的 research:{...}。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
-const SITE = 'D:/GliderXC/site';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const AB = `${SITE}/assets/abertura-4JUVf9UJ.js`;
 const JS = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
