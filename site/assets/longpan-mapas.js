@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`longpan`,mapas:[{id:`longpan`,nome:`mapas.longpan.nome`,sub:`mapas.longpan.sub`,rampas:[`longpan-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"longpan-rampa":`2026-09-16`}}]};export{e as default};

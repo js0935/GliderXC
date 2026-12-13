@@ -1,0 +1,86 @@
+[
+ {
+  "id": "987159",
+  "name": "Fabio R K F",
+  "glider": "Ozone Zeno2 ML",
+  "takeoff": 1789568198,
+  "landing": 1789572936,
+  "time": 4738,
+  "distanceKm": 35.2,
+  "maxAltitude": 2305,
+  "climbs": 7,
+  "color": "#e8453c"
+ },
+ {
+  "id": "987065",
+  "name": "Helton K",
+  "glider": "Ozone Zeno2 L",
+  "takeoff": 1789568494,
+  "landing": 1789573025,
+  "time": 4531,
+  "distanceKm": 35.4,
+  "maxAltitude": 2257,
+  "climbs": 4,
+  "color": "#2f8fd8"
+ },
+ {
+  "id": "987121",
+  "name": "Gustavo B",
+  "glider": "Ozone Zeno2 L",
+  "takeoff": 1789568545,
+  "landing": 1789574108,
+  "time": 5563,
+  "distanceKm": 30.6,
+  "maxAltitude": 1741,
+  "climbs": 10,
+  "color": "#f2b63d"
+ },
+ {
+  "id": "987077",
+  "name": "Arnaud C",
+  "glider": "Niviuk ArtikR2 23",
+  "takeoff": 1789568624,
+  "landing": 1789572721,
+  "time": 4097,
+  "distanceKm": 13.3,
+  "maxAltitude": 1859,
+  "climbs": 5,
+  "color": "#7b4fd1"
+ },
+ {
+  "id": "987070",
+  "name": "Sergio R F",
+  "glider": "Flow Spectra M",
+  "takeoff": 1789568756,
+  "landing": 1789576856,
+  "time": 8100,
+  "distanceKm": 40,
+  "maxAltitude": 2200,
+  "climbs": 13,
+  "color": "#2fae7a"
+ },
+ {
+  "id": "987084",
+  "name": "Rafael R",
+  "glider": "Air Design VOLT4 L",
+  "takeoff": 1789568838,
+  "landing": 1789583269,
+  "time": 14431,
+  "distanceKm": 14.1,
+  "maxAltitude": 1813,
+  "climbs": 19,
+  "color": "#e573a8"
+ },
+ {
+  "id": "987068",
+  "name": "Mario S J",
+  "glider": "SOL Atmos3 M",
+  "takeoff": 1789569388,
+  "landing": 1789577296,
+  "time": 7908,
+  "distanceKm": 28.2,
+  "maxAltitude": 2034,
+  "climbs": 12,
+  "color": "#3dc4c9"
+ }
+]

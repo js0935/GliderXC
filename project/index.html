@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1022" />
+    <meta name="color-scheme" content="dark" />
+    <title>Glider XC — 本物のサーマルで飛ぶパラグライダー</title>
+    <!-- Página inicial (08/10/2026): a raiz apresenta o jogo e o hero inteiro leva a /mini/. Link antigo para a raiz
+         com rota (#/perfil) ou opção do jogo (?opcoes=, ?tema=, ?pos=...) continua caindo no jogo; campanha (utm_*,
+         ref, fbclid, gclid) fica na página. Sem biblioteca: é o único script da página. -->
+    <script>
+      (() => {
+        const campaign = /^(utm_[a-z]+|ref|fbclid|gclid)$/;
+        const game = [...new URLSearchParams(location.search).keys()].some((key) => !campaign.test(key));
+        if (game || location.hash.startsWith('#/')) location.replace('../mini/' + location.search + location.hash);
+      })();
+    </script>
+    <link rel="canonical" href="https://gliderxc.com/ja/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://gliderxc.com/" />
+    <link rel="alternate" hreflang="en" href="https://gliderxc.com/en/" />
+    <link rel="alternate" hreflang="es" href="https://gliderxc.com/es/" />
+    <link rel="alternate" hreflang="ja" href="https://gliderxc.com/ja/" />
+    <link rel="alternate" hreflang="x-default" href="https://gliderxc.com/" />
+    <meta name="description" content="ブラウザで遊べるパラグライダーのクロスカントリー・シミュレーター。実際の一日の空を気象と地形から計算し、記録された1,293本のフライトと照合しています。無料、インストール不要。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:site_name" content="Glider XC" />
+    <meta property="og:title" content="Glider XC — 本物の一日を飛ぼう" />
+    <meta property="og:description" content="本物のサーマルで飛ぶパラグライダー。空を読み、キャノピーを操り、ゴールへ。ブラウザで無料。" />
+    <meta property="og:url" content="https://gliderxc.com/ja/" />
+    <meta property="og:image" content="https://gliderxc.com/_site/og-ja.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Glider XC:Serra do Queimado の上を飛ぶパラグライダー。本物のサーマルで飛ぶパラグライダー" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/_site/favicon-DD6eMb2M.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/_site/favicon-BlGaE2Qc.svg" />
+    <link rel="apple-touch-icon" href="/_site/icon-180-DVbi-hxg.png" />
+    <link rel="preload" as="image" media="(max-aspect-ratio: 4/5)" href="/_site/hero-em-pe-900-BJzFBsBf.webp" imagesrcset="/_site/hero-em-pe-900-BJzFBsBf.webp 900w, /_site/hero-em-pe-1440-UjnIAviL.webp 1440w" imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" media="(min-aspect-ratio: 801/1000)" href="/_site/hero-1920-dV5_o52q.webp" imagesrcset="/_site/hero-1280-Cy77wQnp.webp 1280w, /_site/hero-1920-dV5_o52q.webp 1920w, /_site/hero-2560-b3f82mvH.webp 2560w" imagesizes="100vw" fetchpriority="high" />
+    <!-- Medição de visitas (#1033, src/consent/): o Google Analytics só carrega depois do Aceitar, e só em gliderxc.com. -->
+    <!-- Nome do site e da marca para o Google (24/10/2026): "gliderxc" era corrigido para "glider" na busca. O WebSite com
+         alternateName é o sinal de nome do site que o Google lê na raiz; sameAs liga as contas oficiais (docs/marca/README.md). -->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Glider XC",
+          "alternateName": ["GliderXC", "gliderxc.com"],
+          "url": "https://gliderxc.com/",
+          "inLanguage": "ja"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoGame",
+          "name": "Glider XC",
+          "alternateName": "GliderXC",
+          "url": "https://gliderxc.com/ja/",
+          "image": "https://gliderxc.com/_site/og-ja.jpg",
+          "description": "実際の一日の気象と地形からサーマルを計算する、パラグライダーのクロスカントリー・シミュレーター。",
+          "genre": ["シミュレーション", "スポーツ"],
+          "gamePlatform": "ブラウザ",
+          "applicationCategory": "Game",
+          "inLanguage": "ja",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+          "sameAs": [
+            "https://discord.gg/YbJXaHVCNC",
+            "https://x.com/gliderxc",
+            "https://www.instagram.com/gliderxcgame/",
+            "https://www.facebook.com/profile.php?id=61594919863278",
+            "https://www.youtube.com/@gliderxc",
+            "https://www.tiktok.com/@glider.xc6"
+          ]
+        }
+      ]
+    </script>
+    <script type="module" crossorigin src="/_site/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="/_site/landing-yxK8tapy.js"></script>
+    <link rel="stylesheet" crossorigin href="/_site/landing-zj6KIMuF.css">
+    <link rel="stylesheet" crossorigin href="/_site/landing-O7A4puc8.css">
+    <link rel="stylesheet" crossorigin href="/_site/fontes-BJVFb5FV.css">
+  </head>
+  <body>
+    <!-- O aviso da versão no ar (tools/landing-facts.ts, newsBanner): destaques e o botão para /changelog/; fechar vale até a próxima. -->
+    <aside class="news" data-news="a2-12.6" aria-label="バージョンa2-12.6の新着情報:フォトモードとコックピット視点 · 今週のチャレンジと着陸時の勝利演出">
+      <a class="news-link" href="/ja/changelog/#a2-12-6">
+        <span class="news-kicker">新着情報 · a2-12.6</span>
+        <span class="news-item">フォトモードとコックピット視点</span>
+        <span class="news-item news-item-2">今週のチャレンジと着陸時の勝利演出</span>
+        <span class="news-cta"><span>新着情報を見る</span></span>
+      </a>
+      <button type="button" class="news-close" aria-label="新着情報のお知らせを閉じる" title="新着情報のお知らせを閉じる">×</button>
+    </aside>
+    <script>
+      (() => { const box = document.querySelector('.news'), key = "micro-glider.novidades.fechada"; let closed = ''; try { closed = localStorage.getItem(key) || ''; } catch (e) {}
+        if (closed === box.dataset.news) box.remove(); else box.querySelector('.news-close').addEventListener('click', () => { try { localStorage.setItem(key, box.dataset.news); } catch (e) {} box.remove(); }); })();
+    </script>
+    <header class="top">
+      <a class="brand" href="./" aria-label="Glider XC トップページ">
+        <img src="/_site/marca-placa-dark-D9rZSu9v.svg" alt="Glider XC" width="148" height="56" />
+      </a>
+      <nav class="lang" aria-label="言語">
+        <details class="lang-pick">
+          <summary title="言語: 日本語"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg><span class="lang-code">JA</span><span class="lang-vh">言語: 日本語</span></summary>
+          <ul class="lang-list">
+            <li><a href="../" hreflang="pt-BR" lang="pt-BR"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.4 27.4 10 15 17.6 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.7 9.2c2.9-.6 5.9 0 8.5 1.7" fill="none" stroke="#fff" stroke-width=".8"/></svg><span>Português</span></a></li>
+            <li><a href="../en/" hreflang="en" lang="en"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.31h30M0 5.38h30M0 8.46h30M0 11.54h30M0 14.62h30M0 17.69h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.77" fill="#3c3b6e"/><path d="M1.0 0.60h0M3.0 0.60h0M5.0 0.60h0M7.0 0.60h0M9.0 0.60h0M11.0 0.60h0M2.0 1.67h0M4.0 1.67h0M6.0 1.67h0M8.0 1.67h0M10.0 1.67h0M1.0 2.74h0M3.0 2.74h0M5.0 2.74h0M7.0 2.74h0M9.0 2.74h0M11.0 2.74h0M2.0 3.81h0M4.0 3.81h0M6.0 3.81h0M8.0 3.81h0M10.0 3.81h0M1.0 4.88h0M3.0 4.88h0M5.0 4.88h0M7.0 4.88h0M9.0 4.88h0M11.0 4.88h0M2.0 5.95h0M4.0 5.95h0M6.0 5.95h0M8.0 5.95h0M10.0 5.95h0M1.0 7.02h0M3.0 7.02h0M5.0 7.02h0M7.0 7.02h0M9.0 7.02h0M11.0 7.02h0M2.0 8.09h0M4.0 8.09h0M6.0 8.09h0M8.0 8.09h0M10.0 8.09h0M1.0 9.16h0M3.0 9.16h0M5.0 9.16h0M7.0 9.16h0M9.0 9.16h0M11.0 9.16h0" stroke="#fff" stroke-width=".55" stroke-linecap="round"/></svg><span>English</span></a></li>
+            <li><a href="../es/" hreflang="es" lang="es"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>Español</span></a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja" aria-current="true"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg><span>日本語</span></a></li>
+          </ul>
+        </details>
+      </nav>
+      <script>
+        (() => { const box = document.querySelector('.lang-pick'); if (!box) return; const head = box.querySelector('summary'), list = box.querySelector('.lang-list'), links = [...list.querySelectorAll('a')];
+          const close = (back) => { if (!box.open) return; box.open = false; if (back) head.focus(); };
+          box.addEventListener('toggle', () => { const at = list.querySelector('[aria-current]'); if (box.open && at) list.scrollTop = at.offsetTop - (list.clientHeight - at.offsetHeight) / 2; });
+          document.addEventListener('pointerdown', (event) => { if (!box.contains(event.target)) close(false); });
+          document.addEventListener('focusin', (event) => { if (!box.contains(event.target)) close(false); });
+          box.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && box.open) { event.preventDefault(); close(true); return; }
+            const step = { ArrowDown: 1, ArrowUp: -1, Home: 0, End: 0 }[event.key]; if (step === undefined) return;
+            event.preventDefault(); box.open = true;
+            const now = links.indexOf(document.activeElement), mark = links.findIndex((link) => link.hasAttribute('aria-current'));
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? links.length - 1 : now < 0 ? Math.max(0, mark) : (now + step + links.length) % links.length;
+            links[next].focus();
+          });
+        })();
+      </script>
+      <a class="top-play" href="../mini/"><span>飛ぶ</span></a>
+    </header>
+
+    <main>
+      <!-- O hero inteiro é um link para o jogo (pedido de 08/10). Tela real do jogo (14/10): a Sycross laranja sobre o
+           Cambirela, com a Baía Sul e a ilha no horizonte; a tela em pé recebe a mesma cena capturada em pé. A paisagem fica
+           limpa da metade para cima, o texto assenta no canto de baixo e a ficha resume a prova do dia. -->
+      <a class="hero" href="../mini/" aria-label="今すぐ飛ぶ:Glider XC を開く">
+        <picture class="hero-media">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/_site/hero-em-pe-900-BJzFBsBf.webp 900w, /_site/hero-em-pe-1440-UjnIAviL.webp 1440w" sizes="100vw" width="1080" height="1920" />
+          <img
+            class="hero-shot"
+            src="/_site/hero-1920-dV5_o52q.webp"
+            srcset="/_site/hero-1280-Cy77wQnp.webp 1280w, /_site/hero-1920-dV5_o52q.webp 1920w, /_site/hero-2560-b3f82mvH.webp 2560w"
+            sizes="100vw"
+            width="1920"
+            height="1080"
+            alt="ゲーム画面:オレンジのキャノピーのパラグライダーが Serra do Cambirela の上を飛んでいる。眼下には谷の川と町、地平線には Baía Sul と Ilha de Santa Catarina。"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="kicker">本物のサーマルで飛ぶパラグライダー</p>
+            <h1>本物の一日を<br />飛ぼう。</h1>
+            <p class="lead">
+              ブラウザで遊べるクロスカントリー・シミュレーター。2026/09/16の Morro do Queimado の空を、その日の気象と地形から計算しています。
+            </p>
+            <div class="hero-action">
+              <span class="cta"><span>今すぐ飛ぶ</span></span>
+              <p class="note">無料 · インストール不要 · PCでもスマホでも</p>
+            </div>
+          </div>
+          <!-- Ficha da prova: os números são os de LANDING_CONSTANTS (tools/landing-facts.ts) e o raio, o da regra da prova. -->
+          <div class="hero-task">
+            <p class="hero-credit">ゲーム画面 · Serra do Cambirela と Baía Sul、Grande Florianópolis(SC)</p>
+            <p class="task-title">20 kmのタスク</p>
+            <ol class="route">
+              <li class="stop stop-launch"><span class="stop-name">離陸場</span><span class="stop-value">608 m</span></li>
+              <li class="leg">11.1 km</li>
+              <li class="stop stop-turn"><span class="stop-name">ターンポイント</span><span class="stop-value">915 m</span></li>
+              <li class="leg">8.9 km</li>
+              <li class="stop stop-goal"><span class="stop-name">ゴール</span><span class="stop-value">半径400 m</span></li>
+            </ol>
+          </div>
+        </div>
+      </a>
+
+      <!-- Placa e número: cada número é do jogo ou da medida, com a fonte ao lado. Os marcadores entre chaves duplas saem dos dados no build
+           (tools/landing-facts.ts: catálogo de velas, lote de validação, regiões do pacote); nada de número escrito à mão. -->
+      <section class="numbers" aria-label="数字で見る Glider XC">
+        <div class="number">
+          <p class="figure">1,293</p>
+          <p class="label">本のリアルなフライトをゲームの空と照合</p>
+          <p class="source">Santo Amaro da Imperatriz での428日分のフライト(2021〜2026)</p>
+        </div>
+        <div class="number">
+          <p class="figure">4,124</p>
+          <p class="label">本のサーマルをそのフライトで使用</p>
+          <p class="source">獲得高度30 m以上の上昇</p>
+        </div>
+        <div class="number">
+          <p class="figure">36</p>
+          <p class="label">機種のキャノピー、6クラス</p>
+          <p class="source">A、B、C、D、CCC、タンデム、それぞれ固有のポーラーカーブ</p>
+        </div>
+        <div class="number">
+          <p class="figure">400&nbsp;m</p>
+          <p class="label">ゴールシリンダーの半径</p>
+          <p class="source">20 kmのタスク:ターンポイントの Falso Cume まで11.1 km、戻り8.9 km</p>
+        </div>
+      </section>
+
+      <section class="pillars" aria-label="Glider XC のフライト">
+        <article class="pillar">
+          <img src="/_site/ar-CpiHIssi.webp" alt="ゲーム画面:山並みの上、パラグライダーのすぐ横でサーマルの中を旋回する鳥たち。" width="960" height="640" loading="lazy" />
+          <div>
+            <h2>空を読む</h2>
+            <p>
+              サーマルは日差し、地形、その日の風から生まれる。旋回する鳥、積雲、煙が上がる場所を教え、バリオメーターが確かめる。上がれたなら、空を読めた証拠。
+            </p>
+          </div>
+        </article>
+        <article class="pillar">
+          <img src="/_site/vela-cZuVThX0.webp" alt="ゲーム画面:旋回で傾くキャノピーと、ポッド・ハーネスに寝そべるパイロット、眼下に山脈。" width="960" height="640" loading="lazy" />
+          <div>
+            <h2>キャノピーを操る</h2>
+            <p>
+              ブレークコード、体重移動、アクセル。パイロットが機体の下で揺れる動きもポーラーカーブも再現。Bクラスのキャノピーはトリムで37.8 km/h、フルアクセルで46 km/h。油断すれば翼の崩壊も起きる。
+            </p>
+          </div>
+        </article>
+        <article class="pillar">
+          <img src="/_site/goal-DeCZcs07.webp" alt="ゲーム画面:谷の上に立つ、チェッカー柄のゴールシリンダー。" width="960" height="640" loading="lazy" />
+          <div>
+            <h2>ゴールを目指す</h2>
+            <p>
+              608 mからテイクオフし、915 mの Falso Cume をターンポイントとして回り、滑空して谷へ戻る。タスクの計時はゴールシリンダーで止まり、クラブへのランディングでフライトが確定する。
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="again">
+        <h2>空は決まっている。フライトはあなた次第。</h2>
+        <a class="cta" href="../mini/"><span>今すぐ飛ぶ</span></a>
+        <p class="soon"><strong>ゲーム内:</strong> Morro do Queimado · Lagoa da Conceição · Canelinha · Praia Mole</p>
+        <p class="soon"><strong>近日公開:</strong> ハンググライダー · 離陸場の追加 · ルームで仲間とフライト</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <img src="/_site/marca-placa-dark-D9rZSu9v.svg" alt="" width="106" height="40" loading="lazy" />
+      <p>Glider XC · 本物の一日を飛ぼう</p>
+      <nav aria-label="フッター">
+        <a href="../mini/">飛ぶ</a>
+        <a href="/ja/help/">ヘルプ</a>
+        <a href="/api/auth/privacy">プライバシー</a>
+        <button type="button" data-consent-reopen hidden>アクセス計測</button>
+      </nav>
+      <nav class="social" aria-label="SNSの Glider XC">
+        <a href="https://discord.gg/YbJXaHVCNC" rel="me">Discord</a>
+        <a href="https://www.instagram.com/gliderxcgame/" rel="me">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61594919863278" rel="me">Facebook</a>
+        <a href="https://www.youtube.com/@gliderxc" rel="me">YouTube</a>
+        <a href="https://www.tiktok.com/@glider.xc6" rel="me">TikTok</a>
+        <a href="https://x.com/gliderxc" rel="me">X</a>
+      </nav>
+    </footer>
+    <script type="application/json" id="consent-text">{"label":"アクセス計測","text":"Google Analyticsで訪問数とフライト数を計測してもよいですか？同意した場合のみ計測し、アカウントやニックネームとは結び付けず、広告にも使いません。","accept":"同意する","decline":"拒否する","policy":"プライバシー"}</script>
+    <!-- Idioma (#203): a escolha explícita (o seletor do topo, ou "Jogar" numa página que não é a raiz) fica gravada no
+         aparelho com a mesma chave do jogo (src/i18n/locales.ts), e o jogo abre nela. Quem já escolheu outro idioma e volta à
+         raiz vai para a página dele (qualquer idioma do seletor). O idioma do navegador não redireciona nem marca nada: a raiz
+         é a mesma para o buscador e para o link compartilhado, e o globo do topo abre a lista (18/11/2026).
+         Campanha (#1033): os utm_* da visita vão nos links do jogo e dos idiomas, para a origem chegar até o voo. -->
+    <script>
+      (() => {
+        const key = 'micro-glider.idioma', page = 'ja';
+        let saved = '';
+        try { saved = localStorage.getItem(key) || ''; } catch (e) {}
+        const home = page === 'pt-BR' && saved !== page && document.querySelector('.lang a[hreflang="' + CSS.escape(saved || '-') + '"]');
+        if (home) return location.replace(home.getAttribute('href') + location.search + location.hash);
+        const campaign = new URLSearchParams([...new URLSearchParams(location.search)].filter(([name, value]) => /^utm_(source|medium|campaign|term|content|id)$/.test(name) && value)).toString();
+        if (campaign) for (const link of document.querySelectorAll('a[href$="mini/"], .lang a[hreflang]')) link.setAttribute('href', link.getAttribute('href') + '?' + campaign);
+        document.addEventListener('click', (event) => {
+          const link = event.target instanceof Element ? event.target.closest('a') : null;
+          if (!link) return;
+          const choice = link.closest('.lang') ? link.getAttribute('hreflang') : /mini\/(\?|$)/.test(link.getAttribute('href') || '') && page !== 'pt-BR' ? page : null;
+          if (choice) try { localStorage.setItem(key, choice); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

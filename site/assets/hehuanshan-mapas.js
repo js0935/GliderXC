@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`hehuanshan`,mapas:[{id:`hehuanshan`,nome:`mapas.hehuanshan.nome`,sub:`mapas.hehuanshan.sub`,rampas:[`hehuanshan-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"hehuanshan-rampa":`2026-09-16`}}]};export{e as default};

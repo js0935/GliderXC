@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`santa-catarina`,mapas:[{id:`florianopolis`,nome:`mapas.florianopolis.nome`,sub:`mapas.florianopolis.sub`,rampas:[`queimado`,`lagoa`,`canelinha`,`praia-mole`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{queimado:`2026-09-16`,lagoa:`2026-09-16`,canelinha:`2026-09-16`,"praia-mole":`2026-09-16`}}]};export{e as default};

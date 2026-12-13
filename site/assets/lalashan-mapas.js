@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`lalashan`,mapas:[{id:`lalashan`,nome:`mapas.lalashan.nome`,sub:`mapas.lalashan.sub`,rampas:[`lalashan-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"lalashan-rampa":`2026-09-16`}}]};export{e as default};

@@ -1,0 +1,1 @@
+.vario-model-choices{flex-wrap:wrap}@media (max-width:640px){.opt-row:has(>.vario-model-choices){gap:var(--s1);grid-template-columns:minmax(0,1fr)}.opt-row[data-control=vario-model] .opt-label span{white-space:normal}.vario-model-choices{justify-self:start}}

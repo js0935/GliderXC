@@ -1,0 +1,25 @@
+# 大型資料（19 GB，內容定址的 _data 鏡像；不進 git）
+site/_data/
+build/
+
+# project/site 是到 ../site 的 junction，git 會沿著它把 19 GB 全吃進來
+project/site/
+project/site
+avd/
+
+# 建置產物
+*.apk
+*.aab
+*.zip
+*.log
+*.err
+
+# 簽章與金鑰
+*.keystore
+*.jks
+*.p12
+
+# 暫存
+node_modules/
+__pycache__/
+*.tmp

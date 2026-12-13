@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0f1f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon-BlGaE2Qc.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192-gWIOBRlA.png" />
+    <title data-i18n="replay.titulo">Glider XC: meus voos</title>
+    <!-- fontes servidas pelo próprio jogo (../mini/fonts.css) -->
+    <!-- tema Corrida antes da primeira pintura, como no jogo (src/mini/index.html e src/mini/ui/theme-core.ts) -->
+    <script>
+      /* 離線版：/api/* 全部本地回應，不發出網路請求 */
+      (function () {
+        var isApi = function (url) { try { return new URL(url, location.href).pathname.indexOf('/api/') === 0; } catch (e) { return false; } };
+        var json = function (body) { return new Response(body, { status: 200, headers: { 'content-type': 'application/json' } }); };
+        var offline = function (path) {
+          if (path === '/api/auth/session') return json('{"enabled":false,"account":null}');
+          if (path === '/api/capacidades') return json('{"protocol":1,"caps":{}}');
+          if (path === '/api/career/capability') return json('{"enabled":false}');
+          if (path === '/api/amigos/online') return json('{"online":[],"convites":[]}');
+          if (path === '/api/eventos') return new Response(null, { status: 204 });
+          return json('{}');
+        };
+        var original = window.fetch;
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
+          if (url && (url.indexOf('versao.json') >= 0 || url.indexOf('__ajustes') >= 0 || /(^|\/)undefined(\?|$)/.test(url))) return Promise.resolve(json('{}'));
+          if (url && isApi(url)) return Promise.resolve(offline(new URL(url, location.href).pathname));
+          return original.apply(this, arguments);
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        var pick = function (v) { v = (v || '').toLowerCase(); return v === 'dark' || v === 'escuro' ? 'dark' : v === 'light' || v === 'claro' ? 'light' : ''; };
+        var saved = ''; try { saved = pick(localStorage.getItem('micro-glider.mini.tema')); } catch (e) {}
+        var t = pick(new URLSearchParams(location.search).get('tema')) || saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.tema = t;
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/replay-163ixOMp.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/assets/abertura-4JUVf9UJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/theme-Dm4zdf7J.js">
+    <link rel="modulepreload" crossorigin href="/assets/browser-DFpP0H2i.js">
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DK3Fl9T5.js">
+    <link rel="modulepreload" crossorigin href="/assets/jogo-comum-CwYuAyj0.js">
+    <link rel="modulepreload" crossorigin href="/assets/share-core-CHiVaKEY.js">
+    <link rel="modulepreload" crossorigin href="/assets/share-ChA23-3i.js">
+    <link rel="modulepreload" crossorigin href="/assets/highlights-mode-B48eoHr1.js">
+    <link rel="stylesheet" crossorigin href="/assets/theme-BajO_u6n.css">
+    <link rel="stylesheet" crossorigin href="/assets/jogo-comum-Dx29u9fB.css">
+    <link rel="stylesheet" crossorigin href="/assets/replay-dYepJvX2.css">
+    <link rel="stylesheet" crossorigin href="/assets/fonts-CU4gXdei.css">
+  </head>
+  <body>
+    <!-- a maquete (canvas criado por view.ts); fica atrás dos cartões e do player -->
+    <div id="stage" aria-hidden="true"></div>
+
+    <main id="panel">
+      <section id="pick" class="rp-card" hidden>
+        <h1 data-i18n="replay.lista.titulo">Meus voos</h1>
+        <!-- os mesmos cartões da tela Meus voos do jogo (src/mini/ui/flights-list.ts) -->
+        <div id="flightList" class="rp-flights" hidden></div>
+        <p id="emptyText" class="rp-empty" hidden data-i18n="replay.lista.vazio">Nenhum voo ainda.</p>
+        <div class="rp-actions">
+          <button type="button" class="rp-secondary" data-action="back" data-i18n="replay.voltar">← Voltar ao jogo</button>
+        </div>
+      </section>
+
+      <section id="busy" class="rp-card" hidden aria-live="polite">
+        <p id="busyText" class="rp-busy" data-i18n="replay.lendo">Lendo…</p>
+        <div class="rp-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rp-actions"><button type="button" id="cancelButton" class="rp-link" data-i18n="acao.cancelar">Cancelar</button></div>
+      </section>
+
+      <section id="failure" class="rp-card" hidden role="alert">
+        <h1 data-i18n="replay.falha.titulo">Não deu para mostrar</h1>
+        <p id="failureText"></p>
+        <p id="failureMaps" class="rp-note" hidden></p>
+        <div class="rp-actions">
+          <button type="button" id="retryButton" class="rp-primary" hidden data-i18n="acao.tentarDeNovo">Tentar de novo</button>
+          <button type="button" class="rp-secondary" data-action="other" data-i18n="replay.falha.outro">Escolher outro voo</button>
+          <button type="button" class="rp-secondary" data-action="back" data-i18n="replay.voltar">← Voltar ao jogo</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="player" hidden>
+      <header class="rp-top">
+        <div class="rp-info">
+          <span class="rp-badge" data-i18n="replay.player.selo">📼 Seu voo gravado</span>
+          <span id="clockText" class="rp-clock"></span>
+          <span class="rp-alt"><small data-i18n="replay.player.altitude">Altitude</small> <b id="altitudeText">—</b></span>
+        </div>
+        <div class="rp-exits">
+          <button type="button" id="shareButton" class="rp-chip rp-share" data-i18n-title="replay.compartilhar" data-i18n-aria-label="replay.compartilhar" title="Compartilhar" aria-label="Compartilhar" aria-expanded="false" aria-controls="shareBox"></button>
+          <button type="button" class="rp-chip" data-action="other" data-i18n="replay.player.outro">📂 Outro voo</button>
+          <button type="button" class="rp-chip" data-action="back" data-i18n="replay.voltar">← Voltar ao jogo</button>
+        </div>
+      </header>
+      <p id="notice" class="rp-notice" hidden aria-live="polite"></p>
+      <div id="gapBox" class="rp-float" hidden>
+        <p id="gapText"></p>
+        <button type="button" id="nextButton" class="rp-primary" data-i18n="replay.player.proximo">Seguir no próximo trecho ▶</button>
+      </div>
+      <!-- compartilhar o voo (R6-11 do Heimdall): um botão grande; com o link (#974: chave aberta, conta Google e voo do placar), "Mandar
+           para alguém" com a frase do que acontece com ele; sem o link, a Imagem. O resto atrás de "Mais opções" -->
+      <div id="shareBox" class="rp-float rp-share-box" hidden role="dialog" data-i18n-aria-label="replay.compartilhar" aria-label="Compartilhar">
+        <div class="rp-share-actions">
+          <button type="button" id="shareLinkButton" class="rp-primary" hidden data-i18n="compartilhar.link">Mandar para alguém</button>
+          <button type="button" id="shareLinkSend" class="rp-secondary" hidden data-i18n="compartilhar.link.enviar">Enviar</button>
+          <button type="button" id="shareImageButton" class="rp-primary" data-i18n="replay.compartilhar.imagem">Imagem</button>
+          <button type="button" id="shareCloseButton" class="rp-chip rp-share-close" data-i18n-title="replay.compartilhar.fechar" data-i18n-aria-label="replay.compartilhar.fechar" title="Fechar" aria-label="Fechar"></button>
+        </div>
+        <p id="shareLinkHint" class="rp-share-note rp-share-link-hint" hidden data-i18n="compartilhar.link.publico">Quem tiver o link vê o voo. Você pode apagar depois.</p>
+        <details id="shareMore" class="rp-share-more">
+          <summary data-i18n="compartilhar.mais">Mais opções</summary>
+          <div id="shareFiles" class="rp-share-files">
+            <button type="button" id="shareIgcButton" class="rp-secondary" data-i18n="replay.compartilhar.igc">Arquivo do voo (para pilotos)</button>
+          </div>
+          <div id="shareLink" class="rp-share-link" hidden>
+            <button type="button" id="shareLinkCopy" class="rp-secondary" hidden data-i18n="compartilhar.link.copiar">Copiar link</button>
+            <button type="button" id="shareLinkRevoke" class="rp-secondary" hidden data-i18n="compartilhar.link.apagar">Apagar link</button>
+          </div>
+          <!-- o vídeo do voo, MP4 gerado no aparelho (#766, video/): formato e trecho -->
+          <div class="rp-video-share">
+            <b class="rp-video-label" data-i18n="replay.video">Vídeo</b>
+            <div class="rp-seg rp-video-format" role="group" data-i18n-aria-label="replay.video.formato" aria-label="Formato do vídeo">
+              <button type="button" data-aspect="9:16" aria-pressed="true" data-i18n="replay.video.formato.vertical">Em pé</button>
+              <button type="button" data-aspect="16:9" aria-pressed="false" data-i18n="replay.video.formato.deitado">Deitado</button>
+            </div>
+            <button type="button" id="videoBestButton" class="rp-primary" data-i18n="replay.video.melhores">Melhores momentos</button>
+            <button type="button" id="videoWholeButton" class="rp-secondary" data-i18n="replay.video.inteiro">Voo inteiro em 1 min</button>
+          </div>
+          <p id="videoNote" class="rp-share-note rp-video-note" hidden aria-live="polite"></p>
+        </details>
+        <p id="shareNote" class="rp-share-note" hidden aria-live="polite"></p>
+      </div>
+      <!-- gerando o vídeo: a prévia do quadro, a fase, o progresso e o Cancelar -->
+      <div id="videoBox" class="rp-float rp-video-box" hidden role="dialog" aria-modal="true" data-i18n-aria-label="replay.video" aria-label="Vídeo">
+        <canvas id="videoPreview" class="rp-video-preview" width="180" height="320" aria-hidden="true"></canvas>
+        <div class="rp-video-progress">
+          <p id="videoPhase" class="rp-video-phase" aria-live="polite"></p>
+          <div class="rp-video-bar" aria-hidden="true"><span id="videoBar"></span></div>
+          <button type="button" id="videoCancelButton" class="rp-secondary" data-i18n="replay.video.cancelar">Cancelar</button>
+        </div>
+      </div>
+      <!-- o vídeo pronto: tocando, com Compartilhar (gesto novo, arquivo já pronto) e Baixar -->
+      <div id="videoReady" class="rp-float rp-video-box" hidden role="dialog" data-i18n-aria-label="replay.video.pronto" aria-label="Vídeo pronto">
+        <canvas id="videoPoster" class="rp-video-media" width="360" height="640" aria-hidden="true"></canvas>
+        <div class="rp-video-progress">
+          <p class="rp-video-phase" data-i18n="replay.video.pronto">Vídeo pronto</p>
+          <div class="rp-video-actions">
+            <button type="button" id="videoShareButton" class="rp-primary" data-i18n="replay.video.compartilhar">Compartilhar</button>
+            <button type="button" id="videoDownloadButton" class="rp-secondary" data-i18n="replay.video.baixar">Baixar</button>
+          </div>
+          <p id="videoReadyNote" class="rp-share-note" hidden aria-live="polite"></p>
+        </div>
+        <button type="button" id="videoCloseButton" class="rp-chip rp-share-close rp-video-close" data-i18n-title="replay.compartilhar.fechar" data-i18n-aria-label="replay.compartilhar.fechar" title="Fechar" aria-label="Fechar"></button>
+      </div>
+      <div id="endBox" class="rp-float" hidden>
+        <p data-i18n="replay.player.fim">Fim do voo.</p>
+        <button type="button" id="againButton" class="rp-primary" data-i18n="replay.player.reveja">↺ Rever do início</button>
+      </div>
+      <footer class="rp-bar">
+        <div class="rp-line">
+          <button type="button" id="playButton" class="rp-play" data-i18n-aria-label="replay.player.pausar" aria-label="Pausar">❚❚</button>
+          <div class="rp-ruler">
+            <svg id="rulerProfile" class="rp-profile" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="rulerMarks" class="rp-marks" aria-hidden="true"></div>
+            <input id="seekInput" type="range" min="0" max="1" step="1" value="0" data-i18n-aria-label="replay.player.momento" aria-label="Momento do voo" />
+          </div>
+          <span id="elapsedText" class="rp-elapsed"></span>
+        </div>
+        <div class="rp-line rp-options">
+          <div id="speedButtons" class="rp-seg" role="group" data-i18n-aria-label="replay.player.velocidade" aria-label="Velocidade"></div>
+          <div id="cameraButtons" class="rp-seg" role="group" data-i18n-aria-label="replay.player.camera" aria-label="Câmera"></div>
+          <button type="button" id="restartButton" class="rp-chip" data-i18n-title="replay.player.inicio.dica" title="Rever do início" data-i18n="replay.player.inicio">⏮ Início</button>
+          <!-- #301: do ponto da régua, voltar a voar como treino (training-ui.ts) -->
+          <button type="button" id="resumeHereButton" class="rp-chip rp-resume-here" data-i18n="rever.botao">▶ Retomar daqui</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- celular em pé: o aviso de deitar cobre a página, como no jogo (#339, src/mini/rotate.css) -->
+    <div id="rotate" hidden>
+      <div class="rotate-card" role="status">
+        <i class="rotate-phone" aria-hidden="true"></i>
+        <b><span class="rotate-phone-text" data-i18n="jogo.rotate.phone">Deite o celular</span><span class="rotate-tablet-text" data-i18n="jogo.rotate.tablet">Gire a tela</span></b>
+      </div>
+    </div>
+  </body>
+</html>

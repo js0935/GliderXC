@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`wanli`,mapas:[{id:`wanli`,nome:`mapas.wanli.nome`,sub:`mapas.wanli.sub`,rampas:[`wanli-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"wanli-rampa":`2026-09-16`}}]};export{e as default};

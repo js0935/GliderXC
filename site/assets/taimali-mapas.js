@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`taimali`,mapas:[{id:`taimali`,nome:`mapas.taimali.nome`,sub:`mapas.taimali.sub`,rampas:[`taimali-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"taimali-rampa":`2026-09-16`}}]};export{e as default};

@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`puli`,mapas:[{id:`puli`,nome:`mapas.puli.nome`,sub:`mapas.puli.sub`,rampas:[`puli-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"puli-rampa":`2026-09-16`}}]};export{e as default};

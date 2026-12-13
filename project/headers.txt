@@ -1,0 +1,21 @@
+HTTP/1.1 200 OK
+Date: Thu, 10 Dec 2026 12:17:06 GMT
+Content-Type: text/html
+Content-Length: 21273
+Connection: keep-alive
+CF-Cache-Status: HIT
+Cache-Control: no-cache
+ETag: "3dd8f0e463ee1be61bd2e30db70ac73f"
+Strict-Transport-Security: max-age=31536000
+content-security-policy: default-src 'self'; script-src 'self' 'sha256-6P7VSiYR5ukRTDpDI9u2l7Ca010M7x76hObZRJKFrLY=' 'sha256-9ebiwyw44xqABFsDqVjYehUJHXHLseUwqZaE2AinWeM=' 'sha256-AAmzy1pPuxcxQbuu5IjlJ57NrDe+vG+MAAWzzX44dcQ=' 'sha256-BOAl7ulbxTG2N8nwsf98ikcKG9oQtwAgfRkm/4WD1UE=' 'sha256-CBqmCQOO2scZoLoKT5ADkvnw1qCotgVUyu5FMPRFpXQ=' 'sha256-GMQF4BC79NdIlPgfBvTlALaV/cbO+cW9Hz98hypRLpA=' 'sha256-PYNGN2aynsMJLoTLo9Pgaqfpq2MKgYhft2ltAPX2HJY=' 'sha256-ZJNax+KYYwEPtSafpOb5EVPTDDKw+udx+Kyt4UUcG3k=' 'sha256-eEAmqx2w57DnWpn7S89a+LOmRP03CuanAwyvGJJDwGk=' 'sha256-fzwJmZCwI/2IkESSCXbOXJBkFasuyMIGdnKoT0dThB0=' 'sha256-gJdxkyAROkscQetiApIyVd+6XY2wrw4VEFHdIescDM8=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://cloudflareinsights.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src https://www.youtube-nocookie.com
+permissions-policy: geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-gliderxc-site: abbd81fd03af14350946ffb3a266f6f93771b64bc420af5a6ebb45a8b8df24cb
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=7WZ34A4%2FlJ3CoHiu7%2FLLgIf2aB%2BMKJDRac5V4pROP81uMjcXXbC0wb%2BX258YQO1cLs3lwDrwe55t%2BXw9LBNeP0wnihQOkJKjLvD6UatwB%2FidlUqjOOdc8313S4z6WlaDJgGzP%2FX9Juwk3o8%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67c2f40cf0b0881-TPE
+alt-svc: h3=":443"; ma=86400
+

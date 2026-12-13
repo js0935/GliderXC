@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`chikeshan`,mapas:[{id:`chikeshan`,nome:`mapas.chikeshan.nome`,sub:`mapas.chikeshan.sub`,rampas:[`chikeshan-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"chikeshan-rampa":`2026-09-16`}}]};export{e as default};

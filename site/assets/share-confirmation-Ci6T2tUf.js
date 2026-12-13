@@ -1,0 +1,1 @@
+import{I as e,Pt as t,v as n}from"./placar-text-D6ubSUlK.js";function r(r,i){let a=r.boardId;if(!a)return!1;let o=n(r.id);if(o?.flightId===a&&o.settled?.status===`confirmed`)return!0;let s=e();return s.accountId===i&&s.wallet?.accountId===i&&!!s.wallet.state.receipts.some(e=>e.id===t(a))}export{r as shareFlightConfirmed};

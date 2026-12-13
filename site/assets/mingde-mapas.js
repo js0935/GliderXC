@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`mingde`,mapas:[{id:`mingde`,nome:`mapas.mingde.nome`,sub:`mapas.mingde.sub`,rampas:[`mingde-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"mingde-rampa":`2026-09-16`}}]};export{e as default};

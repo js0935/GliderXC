@@ -1,0 +1,31 @@
+# Glider XC — 頁面上的圖片 URL（未下載）
+
+> 抓取日期：2026-12-09
+> 只記錄 URL，**沒有下載任何圖片**；版權屬 Glider XC。
+
+## 首頁
+
+| 用途 | URL |
+|---|---|
+| 品牌標誌（深色底） | `https://gliderxc.com/_site/marca-placa-dark-D9rZSu9v.svg` |
+| 主視覺（1920 寬） | `https://gliderxc.com/_site/hero-1920-dV5_o52q.webp` |
+| 鳥在熱氣流盤旋 | `https://gliderxc.com/_site/ar-CpiHIssi.webp` |
+| 傘翼轉彎與座袋 | `https://gliderxc.com/_site/vela-cZuVThX0.webp` |
+| 終點圓柱 | `https://gliderxc.com/_site/goal-DeCZcs07.webp` |
+
+## 更新紀錄（a2-12.1）
+
+| 用途 | URL |
+|---|---|
+| 新功能影片縮圖（9:16） | `https://gliderxc.com/_site/video-novidades-9x16-cerBDity.webp` |
+| Lagoa 賽：空中圓柱與地面路徑 | `https://gliderxc.com/_site/piloes-lagoa-BE-IZFxh.webp` |
+| Santo Amaro 街景（前／後比較） | `https://gliderxc.com/_site/casinhas-antes-depois-C3q0LJOJ.webp` |
+| 天空（前／後比較） | `https://gliderxc.com/_site/ceu-antes-depois-CqValAhT.webp` |
+| 落地輔助（手機） | `https://gliderxc.com/_site/pouso-ajuda-DiSRc40c.webp` |
+| Pixel 3a 出貨畫質（前／後） | `https://gliderxc.com/_site/pixel3a-antes-depois-Br8hMDPn.webp` |
+| 直式排行榜與離線下載 | `https://gliderxc.com/_site/telas-placar-baixar-Bw2bBxEC.webp` |
+
+## 備註
+
+- 這些是**行銷用截圖**，不是可用的素材；若要比對構圖（翼在下 1/3、地平線在上 1/3），用我們自己的場景截圖即可。
+- 影片：`https://www.youtube.com/@gliderxc`（版本介紹影片）。

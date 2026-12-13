@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1022" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada · Glider XC</title>
+    <!-- Página de erro (QA de 08/10, D7): o Static Assets a serve com status 404 em qualquer caminho que não existe
+         (`not_found_handling: '404-page'`, tools/site/stag/cli.ts). Mesma marca e estilo da página inicial, sem script;
+         os endereços são absolutos porque ela responde em qualquer profundidade. -->
+    <link rel="icon" href="/assets/favicon-DD6eMb2M.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon-BlGaE2Qc.svg" />
+    <link rel="stylesheet" crossorigin href="/assets/landing-DswMfzWJ.css">
+  </head>
+  <body class="lost">
+    <header class="top">
+      <a class="brand" href="/" aria-label="Glider XC, página inicial">
+        <img src="/assets/marca-placa-dark-D9rZSu9v.svg" alt="Glider XC" width="148" height="56" />
+      </a>
+      <a class="top-play" href="/mini/"><span>Jogar</span></a>
+    </header>
+    <main class="lost-main">
+      <p class="kicker">Erro 404</p>
+      <h1>Pousou fora.</h1>
+      <p class="lead">Esta página não existe. O jogo e a página inicial continuam onde sempre estiveram.</p>
+      <a class="cta" href="/mini/"><span>Voar agora</span></a>
+      <p class="lost-back"><a href="/">Voltar à página inicial</a></p>
+    </main>
+    <footer class="foot">
+      <img src="/assets/marca-placa-dark-D9rZSu9v.svg" alt="" width="106" height="40" loading="lazy" />
+      <p>Glider XC · Voe um dia de verdade</p>
+      <nav aria-label="Rodapé">
+        <a href="/mini/">Jogar</a>
+        <a href="/api/auth/privacy">Privacidade</a>
+      </nav>
+    </footer>
+  </body>
+</html>

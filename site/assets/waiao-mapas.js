@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`waiao`,mapas:[{id:`waiao`,nome:`mapas.waiao.nome`,sub:`mapas.waiao.sub`,rampas:[`waiao-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"waiao-rampa":`2026-09-16`}}]};export{e as default};

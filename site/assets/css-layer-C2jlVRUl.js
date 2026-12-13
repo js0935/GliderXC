@@ -1,0 +1,1 @@
+var e=[],t=null;function n(t){let n=[...t.children].slice(-e.length);n.length===e.length&&n.every((t,n)=>t===e[n])||t.append(...e)}function r(r,i,a=document){let o=a.createElement(`style`);o.dataset.unit=r,o.textContent=i,e.push(o),n(a.head),t??=new MutationObserver(()=>n(a.head)),t.observe(a.head,{childList:!0})}export{r as t};
