@@ -121,7 +121,7 @@ const AIR_PKG = { path: AIR_PKG_PATH, bytes: fs.statSync(airPkgFile).size, sha25
 
 for (const s of todo) {
   const TASK_ID = `${s.id}-livre`;
-  const REGION = `research/${s.id}/regions/queimado`;
+  const REGION = `research/${s.id}/regions/${s.id}`;
   const TOPB = `research/${s.id}`;
   console.log(`\n=== ${s.id} ${s.zh} ===`);
 
