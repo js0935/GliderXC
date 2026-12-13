@@ -10,8 +10,9 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 
-const SITE = 'D:/GliderXC/site';
-const DEM_DIR = 'D:/GliderXC/dem';
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+const SITE = path.join(ROOT, 'site');
+const DEM_DIR = path.join(ROOT, 'dem');
 const A = `${SITE}/assets`;
 const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;
 const AB = `${A}/abertura-4JUVf9UJ.js`;
@@ -23,7 +24,19 @@ const CELL = 30, X0 = -12000, Y0 = -12000, NX = 961, NY = 721;
 const TILE = 7200, HALO = 1800, N = 361, NTX = 4, NTY = 3;
 const EXTENT = { west: X0, east: X0 + (NX - 1) * CELL, south: Y0, north: Y0 + (NY - 1) * CELL };
 const DAY = '2026-09-16';
-const AIR_BUCKET = `research/sc/days/${DAY}`;
+const AIR_BUCKET = (() => {
+  const data = path.join(SITE, '_data');
+  try {
+    for (const h of fs.readdirSync(data)) {
+      const base = path.join(data, h, 'research');
+      if (!fs.existsSync(base)) continue;
+      for (const site of fs.readdirSync(base)) {
+        if (fs.existsSync(path.join(base, site, 'days', DAY, 'weather.json.gz'))) return `research/${site}/days/${DAY}`;
+      }
+    }
+  } catch (e) {}
+  return `research/sc/days/${DAY}`;
+})();
 
 const SITES = [
   { id: 'sintetico',   zh: '賽嘉飛行場',     lat: 22.7850, lon: 120.6550, launch: '賽嘉起飛場',   elev: 825,  land: [22.7750, 120.6480], landElev: 324 },
