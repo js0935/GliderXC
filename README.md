@@ -54,6 +54,33 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 - 修好站點起飛（區域 runtime 的 `ready()` 依賴 fine 接觸地形）
 - 站點重播：自製 `world/visual` 視覺層（MGVS 格式，見 `project/tools/mgvs.mjs`）
 
+
+## 種子資料包（Release）
+
+repo 不含 `site/_data`（19 GB），但**完整重建所需的關鍵資料**放在 Release：
+
+```
+gliderxc-seed-2026-12.tar.gz   ~307 MB
+├── _data/<hash>/research/dulan/days/2026-09-16/   ← 一份 day payload（15 站共用同一份）
+│     package.json · weather.json.gz（逐時 3D 風場）· air/*.json.gz（30 塊空氣場）
+├── _data/<hash>/regions/queimado/                 ← 賽嘉主地圖（不含 world/ar）
+│     region.json · height.bin · landcover.bin · hires/* · map/*
+└── _data/<hash>/models/2026-09-16/                ← 每日模型 model.json · tracks.json
+```
+
+還原：
+
+```powershell
+# 下載 gliderxc-seed-2026-12.tar.gz 後
+node project/tools/restore-seed.mjs build/gliderxc-seed-2026-12.tar.gz
+node project/tools/build-taiwan-maps.mjs          # 從 dem/ 重建 15 站地形
+powershell -File project/apk-project/build-apk.ps1
+```
+
+為什麼這樣就夠：**15 站的 day payload 是 byte-identical**（瘦身時證實，110 MB × 15 全同），
+所以只留一份即可；其餘地形（height／fino／tiles／distant／visual）都能用 `dem/*.hgt` 重新產生。
+唯一無法重生的是氣象場與賽嘉測繪資產，那正是種子包的內容。
+
 ## 授權與聲明
 
 本專案是**非官方修改版**，與 gliderxc.com 原作者無關。
