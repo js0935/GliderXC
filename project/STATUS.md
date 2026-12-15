@@ -884,3 +884,15 @@ OK
 - 最終 APK：**1.99 GB**，`apksigner verify` 通過；內含 `_data/b1554287a3b04d25e9dc/manifest.json`（604,831 B）、460 個 `.mgvs`、新版 replay bundle、`mini/index.html` 轉址
 - 已複製到 `C:\Users\JS\Desktop\GliderXC-offline-debug.apk`
 - 未驗：手機實機（16 站／商店／重播）、重播列表點卡片的對應、最佳距離紀錄污染（僅測試 profile）
+
+## 2026-12-16 追加
+
+- 新增站點 `taipei101`（台北101）：DEM N24E121+N25E121、height/landcover/relief/fino/distant/visual/AR、day 套件、objectives、Cx、Vp、mapas、i18n、replay manifest、__DEP
+- 台北101 地表都市化：landcover 規則 h<=3 water(11) / h<25 urban(24) / h<150 field(12) / else forest(3)
+- 16 站地標：`__landmark(scene,id)`（jogo-comum）＋ `__LM` 表；飛行（main）與重播（replay）都掛
+- 重播軌跡線：regional 場景建立 trail 並每幀 update
+- 修 15 站 objectives 的 pico 座標（原本是賽嘉/巴西座標）
+- 修 replay 的 terrainSha256 比較（5 處）與 manifest 快取（cache:no-store + ?v=timestamp）
+- 快取對策：改過的 bundle 換內容雜湊檔名（jogo-comum / main / replay / abertura / mini / i18n / placar-text）
+- 刪掉 site 根目錄 18 支死 bundle 與 jogo-comum-*.bak
+- README 更新（站點、已完成修正、驗證狀態）
