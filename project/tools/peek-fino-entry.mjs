@@ -1,7 +1,7 @@
 // peek-fino-entry.mjs — 印出 1_1 的完整 fino 條目
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-0JzNk2bE.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-jEr9RU_W.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

@@ -1,6 +1,6 @@
 // instrument-air2.mjs — 在 main 的空氣模型建構點與地形包建構點插診斷
 import fs from 'node:fs';
-const MAIN = 'D:/GliderXC/site/assets/main-kVQuawoa.js';
+const MAIN = 'D:/GliderXC/site/assets/main-RYkeh63a.js';
 let t = fs.readFileSync(MAIN, 'utf8');
 let n = 0;
 

@@ -4,7 +4,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const BUNDLE = `${SITE}/assets/jogo-comum-0JzNk2bE.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-jEr9RU_W.js`;
 const OLD = 'ee864532555238e0c644';
 const NEW = '7f3a9c1b2d4e5f607182';
 

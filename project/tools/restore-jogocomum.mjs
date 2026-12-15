@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const TARGET = `${SITE}/assets/jogo-comum-0JzNk2bE.js`;
+const TARGET = `${SITE}/assets/jogo-comum-jEr9RU_W.js`;
 const RESTORE = 'D:/GliderXC/build/jogo-comum-restore.js';
 
 let js = fs.readFileSync(RESTORE, 'utf8');

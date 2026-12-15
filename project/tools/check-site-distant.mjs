@@ -7,7 +7,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const JS = `${SITE}/assets/jogo-comum-0JzNk2bE.js`;
+const JS = `${SITE}/assets/jogo-comum-jEr9RU_W.js`;
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const h20 = (h) => h.slice(0, 20);
 

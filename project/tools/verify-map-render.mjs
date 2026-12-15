@@ -10,7 +10,7 @@ const DATA = `${SITE}/_data`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-0JzNk2bE.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-jEr9RU_W.js`, 'utf8');
 const ab = fs.readFileSync(`${SITE}/assets/abertura-A0GX5AKb.js`, 'utf8');
 const dt = {};
 for (const pair of js.match(/Dt=\{([^}]*)\}/)[1].split(',')) {

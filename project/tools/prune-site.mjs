@@ -5,7 +5,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const BUNDLE = `${SITE}/assets/jogo-comum-0JzNk2bE.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-jEr9RU_W.js`;
 const KEEP_EXTRA = ['ee864532555238e0c644', 'acef862c112de3aa0b68'];
 const DRY = process.argv.includes('--dry');
 
