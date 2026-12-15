@@ -8,7 +8,7 @@ const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const JOGO = `${SITE}/assets/jogo-menu-WZlzL_YG.js`;
 
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Z7LvalcD.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-0JzNk2bE.js`, 'utf8');
 const dt = {};
 for (const pair of js.match(/Dt=\{([^}]*)\}/)[1].split(',')) {
   const m = pair.match(/^\s*[`"]([^`"]+)[`"]\s*:\s*[`"]([0-9a-f]{64})[`"]\s*$/);

@@ -1,6 +1,6 @@
 // dbg-dt2.mjs — 單獨驗證 Dt 物件字面值的語法
 import fs from 'node:fs';
-const B = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-Z7LvalcD.js', 'utf8');
+const B = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-0JzNk2bE.js', 'utf8');
 const start = B.indexOf('Dt={') + 3;
 // 手動配對大括號
 let depth = 0, end = -1;

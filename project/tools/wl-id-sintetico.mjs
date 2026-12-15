@@ -19,7 +19,7 @@ for (const f of fs.readdirSync(DIR)) {
 console.log(`chunk 修改 ${touched} 個`);
 
 // 2) manifest（base bucket 與資料根目錄）
-const js = fs.readFileSync(`${DIR}/jogo-comum-Z7LvalcD.js`, 'utf8');
+const js = fs.readFileSync(`${DIR}/jogo-comum-0JzNk2bE.js`, 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));
@@ -50,6 +50,6 @@ const cdir = `${DATA}/${H20(nh)}/catalog/base`;
 fs.mkdirSync(cdir, { recursive: true });
 fs.writeFileSync(`${cdir}.json`, catBuf);
 let js2 = js.replace(/([`"]base[`"]:\s*[`"])[0-9a-f]{64}(`)/, `$1${nh}$2`);
-fs.writeFileSync(`${DIR}/jogo-comum-Z7LvalcD.js`, js2, 'utf8');
+fs.writeFileSync(`${DIR}/jogo-comum-0JzNk2bE.js`, js2, 'utf8');
 console.log('base manifest →', H20(h), '；base catalog →', H20(nh));
 console.log('manifest.region =', JSON.stringify(man.region));

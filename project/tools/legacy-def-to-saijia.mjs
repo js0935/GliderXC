@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 
 const AB = 'D:/GliderXC/site/assets/abertura-A0GX5AKb.js';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Z7LvalcD.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-0JzNk2bE.js';
 let ab = fs.readFileSync(AB, 'utf8');
 let js = fs.readFileSync(BUNDLE, 'utf8');
 

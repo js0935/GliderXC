@@ -1,6 +1,6 @@
 // check-dt.mjs — 檢查 Dt 的 sintetico hash 是否對應新 catalog
 import fs from 'node:fs';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-Z7LvalcD.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-0JzNk2bE.js', 'utf8');
 const want = {
   'research/sintetico': '11eab83bba72f2642b72',
   'research/sintetico/regions/queimado': 'd71dfc7d7e947370fbcb',

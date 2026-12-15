@@ -5,7 +5,7 @@ const APK = 'D:/GliderXC/build/dist/GliderXC-offline-debug.apk';
 const DEST = 'D:/GliderXC/site/assets';
 const FILES = [
   'abertura-A0GX5AKb.js',
-  'jogo-comum-Z7LvalcD.js',
+  'jogo-comum-0JzNk2bE.js',
   'jogo-menu-WZlzL_YG.js',
   'air-worker-DziDIOvm.js',
   'house-build-worker-Chcbw6J0.js',
