@@ -54,6 +54,7 @@ const SITES = [
   { id: 'wuzhishan',   zh: '五指山',         lat: 25.1167, lon: 121.6333, launch: '五指山起飛場', elev: 400,  land: [25.1080, 121.6260], landElev: 150 },
   { id: 'lalashan',    zh: '拉拉山',         lat: 24.7167, lon: 121.4333, launch: '拉拉山起飛場', elev: 1500, land: [24.7080, 121.4260], landElev: 800 },
   { id: 'hehuanshan',  zh: '合歡山武嶺',     lat: 24.1333, lon: 121.2833, launch: '武嶺起飛場',   elev: 2900, land: [24.1250, 121.2760], landElev: 2200 },
+  { id: 'taipei101',  zh: '台北101',     lat: 25.0339, lon: 121.5645, launch: '台北101起飛場', elev: 300,  land: [25.02, 121.55], landElev: 10 },
   { id: 'dulan',       zh: '都蘭山',         lat: 22.8667, lon: 121.1833, launch: '都蘭山起飛場', elev: 1000, land: [22.8580, 121.1760], landElev: 100 },
 ];
 
