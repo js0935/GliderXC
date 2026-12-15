@@ -55,7 +55,7 @@ if (!fs.existsSync(MAPAS)) {
 } else console.log('mapas：已存在');
 
 // ---------- 3) mapas 匯入按地區選擇 ----------
-const JM = `${A}/jogo-menu-WZlzL_YG.js`;
+const JM = `${A}/jogo-menu-yoPJTj7U.js`;
 let jm = fs.readFileSync(JM, 'utf8');
 if (!jm.includes('cambirela-mapas.js')) {
   const old = 'let{default:e}=await import(`./santa-catarina-D9mumDs3.js`);return{default:e}';

@@ -6,7 +6,7 @@ const DEST = 'D:/GliderXC/site/assets';
 const FILES = [
   'abertura-By0yitNT.js',
   'jogo-comum-N6X5D4u0.js',
-  'jogo-menu-WZlzL_YG.js',
+  'jogo-menu-yoPJTj7U.js',
   'air-worker-DziDIOvm.js',
   'house-build-worker-Chcbw6J0.js',
   'map-paint-worker-B7BKjKB5.js',

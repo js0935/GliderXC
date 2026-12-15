@@ -7,7 +7,7 @@ const FILES = [
   'D:/GliderXC/site/assets/training-prepare-worker-1Hqtrd94.js',
   'D:/GliderXC/site/assets/air-worker-DziDIOvm.js',
   'D:/GliderXC/site/assets/abertura-By0yitNT.js',
-  'D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js'
+  'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js'
 ];
 let total = 0;
 for (const f of FILES) {

@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const P="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
+const P="D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js";
 let t=fs.readFileSync(P,"utf8");
 const FROM="startTime:n.startTime,pilots:[]}";
 const TO="startTime:n.startTime,pilots:(t.pilots??[])}";

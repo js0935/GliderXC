@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
+const J="D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js";
 let t=fs.readFileSync(J,"utf8");
 const a="this.labels.hidden=!0,(()=>{try{const d=window.__fleetData;";
 if(t.includes(a)){

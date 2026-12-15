@@ -1,6 +1,6 @@
 // expose-air.mjs — 把建好的 air 掛到 window，方便在瀏覽器裡查熱氣流分佈
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js';
+const P = 'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js';
 let t = fs.readFileSync(P, 'utf8');
 const FROM = 'this.adjusted={from:t,adjust:this.adjust,model:e.model},r=e.air;';
 const TO = 'this.adjusted={from:t,adjust:this.adjust,model:e.model},r=e.air,window.__air=r,window.__terrain=this.options.terrain,window.__startTime=this.picker&&this.picker.choice&&this.picker.choice.startTime;';

@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
+const J="D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js";
 let t=fs.readFileSync(J,"utf8");
 const OLD="__curSite=()=>{try{__siteClick()}catch(__e){}try{const now=performance.now();if(window.__csAt&&now-window.__csAt<250)return window.__csVal||``;window.__csAt=now;if(window.__csVal)return window.__csVal;const txt=(document.body&&document.body.innerText)||``;let v=``;for(const r of __SITE_NAMES){if(r[1]&&txt.indexOf(r[1])>=0){v=r[2];break}}if(v)window.__csVal=v;return v}catch(__e){return ``}}";
 const NEW="__curSite=()=>{try{const now=performance.now();if(window.__csAt&&now-window.__csAt<200)return window.__csVal||``;window.__csAt=now;const txt=(document.body&&document.body.innerText)||``;let v=``;for(const r of __SITE_NAMES){if(r[1]&&txt.indexOf(r[1])>=0){v=r[2];break}}if(!v)v=window.__csVal||``;window.__csVal=v;return v}catch(__e){return ``}}";

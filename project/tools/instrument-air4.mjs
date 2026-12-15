@@ -1,6 +1,6 @@
 // instrument-air4.mjs — 在 jogo-menu 的 Gy()（當日空氣模型建構）插診斷
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js';
+const P = 'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js';
 let t = fs.readFileSync(P, 'utf8');
 let n = 0;
 const FROM = 'let o=ur(n,i);return O(e,t.day,{calibration:n,thermals:{...o,gain:o.gain*t.thermalScale*r,seed:t.seed,width:o.width*(t.thermalWidth??1)},observed:t.observed,fires:a})}';

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const A = 'D:/GliderXC/site/assets/abertura-By0yitNT.js';
 const M = 'D:/GliderXC/site/assets/main-1dnvOzos.js';
-const J = 'D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js';
+const J = 'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js';
 
 const cut = (file, from, to, label) => {
   let t = fs.readFileSync(file, 'utf8');
