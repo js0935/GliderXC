@@ -1,7 +1,7 @@
 // decode-mgf2.mjs — 續解 MGF1：印出 64..256 的欄位，並找出可能的資料段
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-4y-ItrbV.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-Gy6qNQcZ.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

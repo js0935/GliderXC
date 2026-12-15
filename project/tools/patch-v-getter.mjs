@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js";
+const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
 let t=fs.readFileSync(J,"utf8");
 const a="var V=Tx(),__siteOf=";
 if(!t.includes(a)){console.log("樣式不符");process.exit(1)}

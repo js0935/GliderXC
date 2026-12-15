@@ -8,8 +8,8 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const A = `${SITE}/assets`;
-const AB = `${A}/abertura-0_BxlDdm.js`;
-const BUNDLE = `${A}/jogo-comum-4y-ItrbV.js`;
+const AB = `${A}/abertura-A0GX5AKb.js`;
+const BUNDLE = `${A}/jogo-comum-Gy6qNQcZ.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -108,20 +108,20 @@ if (!js.includes('`saijia-default`')) {
 }
 
 // i18n 名稱
-for (const f of ['zh-Hant.js', 'abertura-0_BxlDdm.js']) {
+for (const f of ['zh-Hant-DZj_nn5s.js', 'abertura-A0GX5AKb.js']) {
   const p = `${A}/${f}`;
-  let s = f === 'abertura-0_BxlDdm.js' ? ab : fs.readFileSync(p, 'utf8');
+  let s = f === 'abertura-A0GX5AKb.js' ? ab : fs.readFileSync(p, 'utf8');
   if (!s.includes('mapas.queimado-sc.nome')) {
     const anchor = '"mapas.florianopolis.nome"';
     const i = s.indexOf(anchor);
     if (i > 0) {
-      const ins = f === 'zh-Hant.js'
+      const ins = f === 'zh-Hant-DZj_nn5s.js'
         ? '"mapas.queimado-sc.nome":"大弗洛里亞諾波利斯（SC）","mapas.queimado-sc.sub":"巴西",'
         : '"mapas.queimado-sc.nome":`大弗洛里亞諾波利斯（SC）`,"mapas.queimado-sc.sub":`巴西`,';
       s = s.slice(0, i) + ins + s.slice(i);
     }
   }
-  if (f === 'abertura-0_BxlDdm.js') ab = s; else fs.writeFileSync(p, s, 'utf8');
+  if (f === 'abertura-A0GX5AKb.js') ab = s; else fs.writeFileSync(p, s, 'utf8');
 }
 
 fs.writeFileSync(AB, ab, 'utf8');

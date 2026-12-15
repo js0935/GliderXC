@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const c = fs.readFileSync('D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js', 'utf8');
+const c = fs.readFileSync('D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js', 'utf8');
 const a = 'destaques:{"pt-BR":[`Voo muito mais liso no celular`,`Menu mais rapido, e o celular em pe`],en:';
 console.log('index:', c.indexOf(a));
 const i = c.indexOf('Voo muito mais liso');

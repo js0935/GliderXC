@@ -1,6 +1,6 @@
 // i18n-polish2.mjs — 新聞 destaques 補 zh（用內容比對，避開重音差異）
 import fs from 'node:fs';
-const JM = 'D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js';
+const JM = 'D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js';
 let c = fs.readFileSync(JM, 'utf8');
 
 const ZH = {

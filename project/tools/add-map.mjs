@@ -31,7 +31,7 @@ if (!ID || !NAME || !LID || !LNAME || !Number.isFinite(LAT) || !Number.isFinite(
 const ALL_DAYS = ['2026-09-16', '2024-10-31', '2024-10-13', '2024-04-06', '2022-09-24', '2021-10-25'];
 
 // ---------- 1) Vp 註冊 ----------
-const AB = `${A}/abertura-0_BxlDdm.js`;
+const AB = `${A}/abertura-A0GX5AKb.js`;
 let ab = fs.readFileSync(AB, 'utf8');
 if (ab.includes(`\`${ID}.json\``)) {
   console.log('Vp：已註冊');
@@ -55,7 +55,7 @@ if (!fs.existsSync(MAPAS)) {
 } else console.log('mapas：已存在');
 
 // ---------- 3) mapas 匯入按地區選擇 ----------
-const JM = `${A}/jogo-menu-BYlvFfzl.js`;
+const JM = `${A}/jogo-menu-WZlzL_YG.js`;
 let jm = fs.readFileSync(JM, 'utf8');
 if (!jm.includes('cambirela-mapas.js')) {
   const old = 'let{default:e}=await import(`./santa-catarina-D9mumDs3.js`);return{default:e}';
@@ -71,11 +71,11 @@ if (!jm.includes('cambirela-mapas.js')) {
 
 // ---------- 4) i18n ----------
 const dicts = {
-  'abertura-0_BxlDdm.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
-  'en-CNPzdLpQ.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
-  'es-CpEabkSI.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
-  'ja-CaD_EBpq.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
-  'zh-Hant.js': `"mapas.${ID}.nome":"${NAME}","mapas.${ID}.sub":"${LNAME}",`
+  'abertura-A0GX5AKb.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
+  'en--xPoCD1P.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
+  'es-hPSkxafO.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
+  'ja-kS38eUKL.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
+  'zh-Hant-DZj_nn5s.js': `"mapas.${ID}.nome":"${NAME}","mapas.${ID}.sub":"${LNAME}",`
 };
 for (const [f, ins] of Object.entries(dicts)) {
   const p = `${A}/${f}`;

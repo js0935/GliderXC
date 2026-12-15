@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js";
+const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
 let t=fs.readFileSync(J,"utf8");
 const a="I.air,1,su())return{day:r.day,model:";
 if(t.includes(a)){t=t.replace(a,"I.air,1,su())}return{day:r.day,model:");fs.writeFileSync(J,t,"utf8");console.log("修 jogo-menu catch 括號");}

@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js";
+const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
 let t=fs.readFileSync(J,"utf8");
 const start=t.indexOf("var __curSite=()=>{try{const x=en&&en.taskId;");
 if(start<0){console.log("找不到舊 __curSite");process.exit(1)}

@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js";
+const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
 let t=fs.readFileSync(J,"utf8");
 const a="const txt=(document.body&&document.body.innerText)||``;let v=``;for(const [nm,id] of __SITE_NAMES){if(txt.indexOf(nm+`起飛場`)>=0){v=id;break}}window.__csVal=v;";
 if(t.includes(a)){

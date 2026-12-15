@@ -1,6 +1,6 @@
 // vp-list.mjs — 列出 Vp 條目
 import fs from 'node:fs';
-const t = fs.readFileSync('D:/GliderXC/site/assets/abertura-0_BxlDdm.js', 'utf8');
+const t = fs.readFileSync('D:/GliderXC/site/assets/abertura-A0GX5AKb.js', 'utf8');
 const i = t.indexOf('Vp={');
 let d = 0, end = -1;
 for (let k = i + 3; k < t.length; k++) {

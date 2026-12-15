@@ -8,8 +8,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DEM_DIR = path.join(ROOT, 'dem');
 const A = `${SITE}/assets`;
-const BUNDLE = `${A}/jogo-comum-4y-ItrbV.js`;
-const AB = `${A}/abertura-0_BxlDdm.js`;
+const BUNDLE = `${A}/jogo-comum-Gy6qNQcZ.js`;
+const AB = `${A}/abertura-A0GX5AKb.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -207,11 +207,11 @@ if (!fs.existsSync(mapas)) {
   console.log('mapas：已產生');
 }
 for (const [f, ins2] of Object.entries({
-  'abertura-0_BxlDdm.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台灣\`,`,
-  'en-CNPzdLpQ.js': `"mapas.${id}.nome":\`${id}\`,"mapas.${id}.sub":\`Taiwan\`,`,
-  'es-CpEabkSI.js': `"mapas.${id}.nome":\`${id}\`,"mapas.${id}.sub":\`Taiwán\`,`,
-  'ja-CaD_EBpq.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台湾\`,`,
-  'zh-Hant.js': `"mapas.${id}.nome":"${zhName}","mapas.${id}.sub":"台灣",`
+  'abertura-A0GX5AKb.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台灣\`,`,
+  'en--xPoCD1P.js': `"mapas.${id}.nome":\`${id}\`,"mapas.${id}.sub":\`Taiwan\`,`,
+  'es-hPSkxafO.js': `"mapas.${id}.nome":\`${id}\`,"mapas.${id}.sub":\`Taiwán\`,`,
+  'ja-kS38eUKL.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台湾\`,`,
+  'zh-Hant-DZj_nn5s.js': `"mapas.${id}.nome":"${zhName}","mapas.${id}.sub":"台灣",`
 })) {
   const p = `${A}/${f}`;
   let s = fs.readFileSync(p, 'utf8');

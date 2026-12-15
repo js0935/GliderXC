@@ -1,7 +1,7 @@
 // dbg-dt.mjs — 比對目前 bundle 與 APK 原始檔在 Dt 附近的差異
 import fs from 'node:fs';
 const A = fs.readFileSync('D:/GliderXC/build/jogo-comum-restore.js', 'utf8');
-const B = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-4y-ItrbV.js', 'utf8');
+const B = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-Gy6qNQcZ.js', 'utf8');
 const iA = A.indexOf('var Et=');
 const iB = B.indexOf('var Et=');
 console.log('原始長度', A.length, '目前長度', B.length);

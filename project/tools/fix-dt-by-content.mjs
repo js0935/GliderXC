@@ -1,7 +1,7 @@
 // fix-dt-by-content.mjs — 用 catalog 檔案的實際內容雜湊修正 Dt（避免「de outra publicação」）
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-4y-ItrbV.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Gy6qNQcZ.js';
 const DATA = 'D:/GliderXC/site/_data';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const [bucket, dir20] = process.argv.slice(2);

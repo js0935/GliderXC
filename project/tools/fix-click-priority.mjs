@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js";
+const J="D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js";
 let t=fs.readFileSync(J,"utf8");
 let n=0;
 // 1) click 比對改成 indexOf，並記來源時間

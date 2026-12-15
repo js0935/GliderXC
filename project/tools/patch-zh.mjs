@@ -1,13 +1,13 @@
 // patch-zh.mjs — 在 abertura chunk 註冊 zh（繁體中文）語言
 import fs from 'node:fs';
-const f = 'site/assets/abertura-0_BxlDdm.js';
+const f = 'site/assets/abertura-A0GX5AKb.js';
 let s = fs.readFileSync(f, 'utf8');
 let changed = false;
 
 // 1) 語言 chunk 註冊表
-const regOld = 'ja:()=>S(()=>import(`./ja-CaD_EBpq.js`),[])}';
-const regNew = 'ja:()=>S(()=>import(`./ja-CaD_EBpq.js`),[]),zh:()=>S(()=>import(`./zh-Hant.js`),[])}';
-if (!s.includes('./zh-Hant.js')) {
+const regOld = 'ja:()=>S(()=>import(`./ja-kS38eUKL.js`),[])}';
+const regNew = 'ja:()=>S(()=>import(`./ja-kS38eUKL.js`),[]),zh:()=>S(()=>import(`./zh-Hant-DZj_nn5s.js`),[])}';
+if (!s.includes('./zh-Hant-DZj_nn5s.js')) {
   if (!s.includes(regOld)) throw new Error('找不到註冊表锚點');
   s = s.replace(regOld, regNew); changed = true;
   console.log('註冊表：已加入 zh');

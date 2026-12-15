@@ -9,7 +9,7 @@ const SITE = path.join(ROOT, 'site');
 const DEM = 'D:/GliderXC/dem/N22E120.hgt';
 const OUT_DIR = `${SITE}/_data/1484296a978175f500cc/research/sintetico/regions/queimado`;
 const BUCKET = 'research/sintetico/regions/queimado';
-const BUNDLE = `${SITE}/assets/jogo-comum-4y-ItrbV.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-Gy6qNQcZ.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 
 // 遊戲網格（與 queimado 相同）
