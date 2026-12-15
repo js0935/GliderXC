@@ -76,7 +76,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 repo 不含 `site/_data`（19 GB），但**完整重建所需的關鍵資料**放在 Release：
 
 ```
-gliderxc-seed-2026-12.tar.gz   2,593 檔 / 2.29 GB 未壓縮 → 1.53 GB 壓縮
+gliderxc-seed-2026-12.tar.gz   2,312 檔 / 2.62 GB 未壓縮 → 1.81 GB 壓縮（sha256 38276890…0dfc）
 ├── _data/<hash>/catalog/**/*.json                  ← 全部 catalog（工具靠它解析 hash，缺一不可）
 ├── _data/<hash>/research/sc/                        ← 賽嘉部署（game/visual/accepted/map-descriptors）
 ├── _data/<hash>/research/sc/regions/queimado/       ← 賽嘉主地圖（986 檔，不含 world/ar）
@@ -130,7 +130,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project/apk-project/build-ap
 | 項目 | 狀態 |
 |---|---|
 | clone 後不含 site/_data | ✅ 實測（1,266 檔）|
-| 種子包還原 | ✅ 實測（2,593 檔 / 2,432 個 hash 目錄）|
+| 種子包還原 | ✅ 實測（2,312 檔 / 2,432 個 hash 目錄）|
 | 賽嘉主地圖檔案完整 | ✅ 986 檔全部存在 |
 | 16 站飛行（headless Chromium）| ✅ 逐站起飛成功（含台北101）|
 | 站點重播 | ✅ 15 站 + 賽嘉 + 台北101，0 筆「indisponível para o replay」|
@@ -139,6 +139,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project/apk-project/build-ap
 | 地表都市化（台北101）| ✅ landcover 24(urban)/11(water)/3(forest)/12(field) |
 | 乾淨環境「clone + 種子包 → 17 站」| ⏳ 待重跑（工具路徑已修，種子包待更新）|
 | APK 可安裝、可飛、可重播 | ✅ 手機實測（16 站、賽嘉＋站點重播）|
+
+## 一鍵重建與驗證
+
+```powershell
+powershell -File project/tools/verify-clean.ps1   # clone → 種子包 → 17 站 → visual → 發佈
+```
+
+單獨重打種子包：`node project/tools/build-seed.mjs`（產出 build/seed），
+或重建全部視覺層：`node project/tools/visual-all.mjs <repoRoot>`。
 
 ## 授權與聲明
 
