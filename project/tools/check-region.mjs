@@ -1,7 +1,7 @@
 // check-region.mjs — 檢查 research/sintetico/regions/queimado 的 catalog 與 region.json
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-HB_RT7uI.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-cjBvasPn.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const B = 'research/sintetico/regions/queimado';
 const m = dt.match(new RegExp('[`"]' + B.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

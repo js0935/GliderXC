@@ -8,7 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const DIR = `${SITE}/assets`;
-const BUNDLE = `${DIR}/jogo-comum-HB_RT7uI.js`;
+const BUNDLE = `${DIR}/jogo-comum-cjBvasPn.js`;
 const B = 'regions/queimado';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);

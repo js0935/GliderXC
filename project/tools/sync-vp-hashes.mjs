@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const P = 'D:/GliderXC/site/assets/abertura-By0yitNT.js';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-HB_RT7uI.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-cjBvasPn.js';
 const DATA = 'D:/GliderXC/site/_data';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
