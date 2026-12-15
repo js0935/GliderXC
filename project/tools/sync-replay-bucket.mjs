@@ -184,7 +184,8 @@ console.log(`\nmanifest.json regions: ${keepSc.length} SC + ${siteEntries.length
 const replayFile = path.join(SITE, 'assets', fs.readdirSync(path.join(SITE, 'assets')).find((f) => /^replay-.*\.js$/.test(f)));
 let rb = fs.readFileSync(replayFile, 'utf8');
 const depStart = rb.indexOf('var __DEP=');
-const depEnd = rb.indexOf(';\n', depStart);
+let depEnd = rb.indexOf(';\n', depStart);
+  if (depEnd < 0) depEnd = rb.indexOf(';\r\n', depStart);
 if (depStart < 0 || depEnd < 0) { console.log('[WARN] 找不到 __DEP 表，略過'); }
 else {
   const dep = JSON.parse(rb.slice(depStart + 'var __DEP='.length, depEnd));
