@@ -1,6 +1,6 @@
 // restore-original-terrain.mjs — 把內建地圖地形還原成原始版本（可飛狀態）
 import fs from 'node:fs';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Gy6qNQcZ.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Z7LvalcD.js';
 const LEG = 'regions/queimado';
 const ORIG = '20d835eb7c214d38ab70';
 let js = fs.readFileSync(BUNDLE, 'utf8');

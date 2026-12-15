@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import c from 'node:crypto';
 const S = 'D:/GliderXC/site';
-const js = fs.readFileSync(S + '/assets/jogo-comum-Gy6qNQcZ.js', 'utf8');
+const js = fs.readFileSync(S + '/assets/jogo-comum-Z7LvalcD.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const get = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

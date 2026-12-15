@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const BUNDLE = `${SITE}/assets/jogo-comum-Gy6qNQcZ.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-Z7LvalcD.js`;
 const AB = `${SITE}/assets/abertura-A0GX5AKb.js`;
 const BUCKET = 'research/sintetico/regions/queimado';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');

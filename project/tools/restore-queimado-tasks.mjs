@@ -3,7 +3,7 @@
 // `Metas queimado[0]: prova "queimado-falso-cume" não existe neste mapa`。
 import fs from 'node:fs';
 const ORIG = 'D:/GliderXC/build/jogo-comum-restore.js';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Gy6qNQcZ.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Z7LvalcD.js';
 const orig = fs.readFileSync(ORIG, 'utf8');
 let js = fs.readFileSync(BUNDLE, 'utf8');
 

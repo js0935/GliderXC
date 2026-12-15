@@ -11,7 +11,7 @@ const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 const EXCLUDE_DAYS = ['2024-10-31', '2024-10-13', '2024-04-06', '2022-09-24', '2021-10-25'];
 
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Gy6qNQcZ.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Z7LvalcD.js`, 'utf8');
 const ab = fs.readFileSync(`${SITE}/assets/abertura-A0GX5AKb.js`, 'utf8');
 const dt = {};
 for (const pair of js.match(/Dt=\{([^}]*)\}/)[1].split(',')) {

@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const BUNDLE = `${SITE}/assets/jogo-comum-Gy6qNQcZ.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-Z7LvalcD.js`;
 const EXCLUDE_DAYS = ['2024-10-31', '2024-10-13', '2024-04-06', '2022-09-24', '2021-10-25'];
 
 const js = fs.readFileSync(BUNDLE, 'utf8');
