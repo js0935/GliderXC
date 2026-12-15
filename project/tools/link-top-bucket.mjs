@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-cjBvasPn.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-N6X5D4u0.js`, 'utf8');
 const m = js.match(/(?:`|")research\/sintetico(?:`|"):`([0-9a-f]{64})`/);
 if (!m) { console.log('找不到 top bucket'); process.exit(1); }
 const catPath = `${SITE}/_data/${m[1].slice(0, 20)}/catalog/research/sintetico.json`;

@@ -2,7 +2,7 @@
 // 安全原則：只改 bundle 與 wing-catalog（皆無 hash 驗證）；不動 game.json
 import fs from 'node:fs';
 
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-cjBvasPn.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-N6X5D4u0.js';
 const CATALOG = 'D:/GliderXC/site/assets/wing-catalog-sVzhlk1O.json';
 
 // ---------- 1) 關卡：falso-cume 任務改為 起飛→Falso Cume→Morro Agudo→降落 ----------

@@ -13,7 +13,7 @@ const entries = out.split(/\r?\n/).filter(Boolean);
 console.log(`entries: ${entries.length}`);
 
 const must = [
-  'assets/site/assets/jogo-comum-cjBvasPn.js',
+  'assets/site/assets/jogo-comum-N6X5D4u0.js',
   'assets/site/assets/abertura-By0yitNT.js',
   'assets/site/assets/main-1dnvOzos.js',
   'assets/site/assets/zh-Hant-DZj_nn5s.js',

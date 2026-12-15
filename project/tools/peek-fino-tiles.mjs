@@ -1,7 +1,7 @@
 // peek-fino-tiles.mjs — 看 fino.json 的 tiles 條目結構
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-cjBvasPn.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-N6X5D4u0.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

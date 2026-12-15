@@ -4,7 +4,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-cjBvasPn.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-N6X5D4u0.js`, 'utf8');
 const dtBody = js.match(/Dt=\{([^}]*)\}/)[1];
 const H20 = h => h.slice(0, 20);
 const dtOf = k => {
