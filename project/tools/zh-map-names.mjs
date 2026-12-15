@@ -1,6 +1,6 @@
 // zh-map-names.mjs — 地圖名稱繁中化 + 移除不能用（無地形）的地圖
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/abertura-A0GX5AKb.js';
+const P = 'D:/GliderXC/site/assets/abertura-By0yitNT.js';
 let ab = fs.readFileSync(P, 'utf8');
 
 // 1) 移除 GAVIÃO / ANNECY（無地形資料）

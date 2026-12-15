@@ -21,8 +21,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = path.join(SITE, '_data');
 const ASSETS = path.join(SITE, 'assets');
-const JS = path.join(ASSETS, 'jogo-comum-j7IBJ6-F.js');
-const AB = path.join(ASSETS, 'abertura-A0GX5AKb.js');
+const JS = path.join(ASSETS, 'jogo-comum-HB_RT7uI.js');
+const AB = path.join(ASSETS, 'abertura-By0yitNT.js');
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = (h) => h.slice(0, 20);
 

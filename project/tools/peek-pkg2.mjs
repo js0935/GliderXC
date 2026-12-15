@@ -1,7 +1,7 @@
 // peek-pkg2.mjs — 看 tiles[].air / supportTiles / context 的完整結構
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-j7IBJ6-F.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-HB_RT7uI.js', 'utf8');
 const dtBody = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dtBody.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

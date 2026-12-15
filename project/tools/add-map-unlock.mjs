@@ -24,7 +24,7 @@ if (sc.includes('cambirela')) {
 
 // ---------- 2) i18n：新地圖名稱 ----------
 const dicts = {
-  'abertura-A0GX5AKb.js': { nome: 'Cambirela', sub: 'Queimado · todos os dias' },
+  'abertura-By0yitNT.js': { nome: 'Cambirela', sub: 'Queimado · todos os dias' },
   'en--xPoCD1P.js':       { nome: 'Cambirela', sub: 'Queimado · every day' },
   'es-hPSkxafO.js':       { nome: 'Cambirela', sub: 'Queimado · todos los días' },
   'ja-kS38eUKL.js':       { nome: 'カンビレーラ', sub: 'ケイマード · 全日' },

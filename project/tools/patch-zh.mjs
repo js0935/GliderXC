@@ -1,6 +1,6 @@
 // patch-zh.mjs — 在 abertura chunk 註冊 zh（繁體中文）語言
 import fs from 'node:fs';
-const f = 'site/assets/abertura-A0GX5AKb.js';
+const f = 'site/assets/abertura-By0yitNT.js';
 let s = fs.readFileSync(f, 'utf8');
 let changed = false;
 

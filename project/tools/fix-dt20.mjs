@@ -1,7 +1,7 @@
 // fix-dt20.mjs — 原始 bundle 的 Dt 值只有 20 碼；用 catalog 實際內容的前 20 碼修正
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-j7IBJ6-F.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-HB_RT7uI.js';
 const DATA = 'D:/GliderXC/site/_data';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const [bucket, dir20] = process.argv.slice(2);
