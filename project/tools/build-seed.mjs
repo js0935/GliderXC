@@ -40,6 +40,19 @@ for (const h of fs.readdirSync(DATA)) {
   if (fs.existsSync(mp)) put(h, "manifest.json", mp);
 }
 
+// 1c) models dirs (any hash dir containing models/)
+for (const h of fs.readdirSync(DATA)) {
+  const md = `${DATA}/${h}/models`;
+  if (!fs.existsSync(md)) continue;
+  const walkM = (d, rel) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const q = path.join(d, e.name), r = rel ? rel + "/" + e.name : e.name;
+      if (e.isDirectory()) walkM(q, r); else put(h, "models/" + r, q);
+    }
+  };
+  walkM(md, "");
+}
+
 // 2) buckets whose contents we ship
 const want = ["research/sc", "research/sc/regions/queimado", "regions/queimado", "research/sc/days/2026-09-16", "research/dulan/days/2026-09-16"];
 for (const key of Object.keys(dt)) if (/^models\//.test(key)) want.push(key);
