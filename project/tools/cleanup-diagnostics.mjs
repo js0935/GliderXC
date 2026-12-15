@@ -1,7 +1,7 @@
 // cleanup-diagnostics.mjs — 收掉夜間調查用的診斷（console 噪音與 window.__air 參照）
 import fs from 'node:fs';
 const A = 'D:/GliderXC/site/assets/abertura-A0GX5AKb.js';
-const M = 'D:/GliderXC/site/assets/main-RYkeh63a.js';
+const M = 'D:/GliderXC/site/assets/main-1dnvOzos.js';
 const J = 'D:/GliderXC/site/assets/jogo-menu-WZlzL_YG.js';
 
 const cut = (file, from, to, label) => {

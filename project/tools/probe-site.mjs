@@ -5,7 +5,7 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const H20 = h => h.slice(0, 20);
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-jEr9RU_W.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-j7IBJ6-F.js`, 'utf8');
 const ab = fs.readFileSync(`${SITE}/assets/abertura-A0GX5AKb.js`, 'utf8');
 const dt = {};
 for (const p of js.match(/Dt=\{([^}]*)\}/)[1].split(',')) {

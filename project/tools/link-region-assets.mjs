@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const JS = `${SITE}/assets/jogo-comum-jEr9RU_W.js`;
+const JS = `${SITE}/assets/jogo-comum-j7IBJ6-F.js`;
 const AB = `${SITE}/assets/abertura-A0GX5AKb.js`;
 const LEGACY = 'ee864532555238e0c644';
 const h20 = (h) => h.slice(0, 20);

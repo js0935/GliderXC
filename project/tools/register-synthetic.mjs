@@ -55,7 +55,7 @@ for (const [f, ins] of Object.entries({
 }
 
 // 起飛場可用（直飛）
-const MAIN = `${A}/main-RYkeh63a.js`;
+const MAIN = `${A}/main-1dnvOzos.js`;
 let mc = fs.readFileSync(MAIN, 'utf8');
 const oldA = 'available:e.id===`cambirela-rampa`?!0:(C?e.id===O:e.available)';
 if (mc.includes(oldA)) {

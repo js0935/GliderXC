@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const BUNDLE = `${SITE}/assets/jogo-comum-jEr9RU_W.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-j7IBJ6-F.js`;
 const NEW = process.argv[2] || 'research/sintetico';   // 新套件名（bucket 前綴）
 const SRC = 'research/sc';
 

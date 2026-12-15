@@ -1,6 +1,6 @@
 ﻿import fs from "node:fs";
 const DATA="D:/GliderXC/site/_data";
-const js=fs.readFileSync("D:/GliderXC/site/assets/jogo-comum-jEr9RU_W.js","utf8");
+const js=fs.readFileSync("D:/GliderXC/site/assets/jogo-comum-j7IBJ6-F.js","utf8");
 const dtBody=js.match(/Dt=\{([^}]*)\}/)[1];
 const H20=h=>h.slice(0,20);
 const dtOf=k=>{const m=dtBody.match(new RegExp("[`\"]"+k.replace(/\//g,"\\\\/")+"[`\"]:`([0-9a-f]{64})`"));return m?m[1]:null};
