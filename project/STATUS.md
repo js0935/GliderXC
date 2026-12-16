@@ -896,3 +896,13 @@ OK
 - 快取對策：改過的 bundle 換內容雜湊檔名（jogo-comum / main / replay / abertura / mini / i18n / placar-text）
 - 刪掉 site 根目錄 18 支死 bundle 與 jogo-comum-*.bak
 - README 更新（站點、已完成修正、驗證狀態）
+
+## 2026-12-16 重播修復（取消 101 → 大屯山）
+
+- 取消站點 taipei101（站點定義、i18n、objectives、地標、__DEP、manifest、_data 內 265 檔／396 MB taipei101 bucket 全清）
+- 新增站點 datunshan（大屯山）：origin 25.1757,121.5235、起飛場 25.17759,121.52231（1088 m）、landcover 都市化、fino/distant/visual/AR/day 套件、Cx 活動、__LM 三角點石碑（主峰 1105.6 m @ 25.170849,121.553576）
+- 重播「這個場站的重播尚未支援」根因 1：重播頁 jogo-comum 的 Ft()/Pt() 用 `_data/8f1ddc7d1f399ac5fb4f/catalog/base.json` 把 `manifest.json` 指到 `b1554287a3b04d25e9dc`，而那份 manifest 的 `regions` 只有 19 筆（沒有 datunshan）。→ `sync-replay-bucket.mjs` 現在會同時寫 base.json 指到的那份 manifest（4 SC + 16 站 = 20）。
+- 根因 2：`Ej()` 要求 `visual.physicalSHA256 === game.contact.relief.sha256`；datunshan 的 visual 是在 `fix-site-relief` 改寫 relief index 之前產生的（accepted.json 還是舊 hash）→ 用最新 accepted.json 重跑 gen-site-visual-manifest ＋ apply-site-visual，一致。
+- 重播頁過濾已移除站點的飛行（launchId 不在 abertura 的 Vp 就跳過），舊 taipei101 紀錄不再出現在列表。
+- 重播 bundle 加輕量診斷 `REPLAY-NOMAP`（ctx／maps ids／failures），方便下次查。
+- 驗證：headless 大屯山起飛 hud=true；重播點飛行 failureHidden=true、playerHidden=false、clock 22:18:48、alt 1,238 m。

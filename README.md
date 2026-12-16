@@ -65,6 +65,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 - 修好站點起飛（research runtime 的 ground wrapper、ready() 繞過 fine 接觸地形）
 - 站點重播：自動掛 world/visual 視覺層（MGVS tiles，project/tools/mgvs.mjs）
 - 重播頁加飛行軌跡線（regional 場景也有 trail）
+- 修重播「這個場站的重播尚未支援」：重播頁的 manifest 是從 `base.json` 指到的 bucket 讀的，
+  `sync-replay-bucket.mjs` 現在會同步那份 manifest 的 regions；`visual.physicalSHA256` 對齊 relief 雜湊；
+  列表也會跳過已移除站點的舊飛行
 - 大屯山：新站點（DEM N25E121），地表都市化（盆地灰、河流藍）
 - 16 站地標（塔／牌樓／看板／三角點石碑）
 - 快取對策：改過的 bundle 一律換內容雜湊檔名；_data/*.json 用 cache:no-store；

@@ -111,19 +111,9 @@ for (const s of sites) {
   const pkgBuf = Buffer.from(JSON.stringify(pkg));
   const dayB = `${s.path}/days/${DAY}`;
   const p = put(dayB, 'package.json', pkgBuf);
-  const dayDir = `${DATA}/${h20(p.h)}/${dayB}`;
-  const link = (from, to) => {
-    fs.mkdirSync(path.dirname(to), { recursive: true });
-    if (fs.existsSync(to)) return;
-    try { fs.linkSync(from, to); } catch { fs.copyFileSync(from, to); }
-  };
-  for (const id of [...mainIds, ...ringIds]) {
-    const t = scTiles.get(id);
-    const from = `${DATA}/${h20(t.air.sha256)}/${SCDIR}/air/${id}.json.gz`;
-    link(from, `${dayDir}/air/${id}.json.gz`);
-  }
-  const wfrom = `${DATA}/${h20(scPkg.tiles[0].weather.sha256)}/${SCDIR}/weather.json.gz`;
-  link(wfrom, `${dayDir}/weather.json.gz`);
+  // 天氣與 air 檔不複製到各站自己的 day bucket：執行時 Mt()/Pt() 會把
+  // research/<site>/days/<date>/weather.json.gz 與 air/* 導到 dulan 的共用 bucket
+  // (543a3c3dcf37c5672f52)，複製只會讓 APK 多出 15 x 115 MB。
 
   // day catalog
   const dayFiles = { 'package.json': h20(p.h) };
