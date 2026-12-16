@@ -1,2 +1,4 @@
+assets/film-ChdCJYh8.js
+assets/live-page-BRzECm52.js
 assets/personagem
 assets/tutorial-coach
