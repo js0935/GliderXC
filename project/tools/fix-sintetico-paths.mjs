@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const BUNDLE = `${SITE}/assets/jogo-comum-N6X5D4u0.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-Cd-_07wP.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -36,7 +36,7 @@ fs.writeFileSync(BUNDLE, js, 'utf8');
 console.log(`top catalog → ${H20(catHash)}，Dt 同步`);
 
 // 同步 Vp 的 catalogSHA256
-const AB = `${SITE}/assets/abertura-By0yitNT.js`;
+const AB = `${SITE}/assets/abertura-4gjVubLe.js`;
 let ab = fs.readFileSync(AB, 'utf8');
 ab = ab.replace(/catalogSHA256:`[0-9a-f]{64}`,filesSHA256:`[0-9a-f]{64}`,files:4\}/, `catalogSHA256:\`${catHash}\`,filesSHA256:\`${catHash}\`,files:4}`);
 fs.writeFileSync(AB, ab, 'utf8');

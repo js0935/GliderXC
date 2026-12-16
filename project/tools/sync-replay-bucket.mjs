@@ -180,6 +180,22 @@ const scEntries = keepSc.map((r) => (scEntry ? { ...r, path: scEntry.path, regio
 const nextMan = { ...man, regions: [...scEntries, ...siteEntries] };fs.writeFileSync(manifestPath, JSON.stringify(nextMan));
 console.log(`\nmanifest.json regions: ${keepSc.length} SC + ${siteEntries.length} 站 = ${nextMan.regions.length}`);
 
+// 4b) 重播頁（jogo-comum 的 Ft/Pt）會用 base.json 把 manifest.json 指到另一個 bucket，
+//     所以那份 manifest 也要一起寫（否則重播看到的是舊的 regions，新站點會顯示「尚未支援」）。
+{
+  const baseCat = readCat('base');
+  const baseBucket = baseCat?.files?.['manifest.json'];
+  if (baseBucket && baseBucket !== LEGACY) {
+    const altPath = path.join(DATA, baseBucket, 'manifest.json');
+    if (fs.existsSync(altPath)) {
+      const alt = JSON.parse(fs.readFileSync(altPath, 'utf8'));
+      const merged = { ...alt, regions: nextMan.regions, regionalTests: alt.regionalTests ?? nextMan.regionalTests };
+      fs.writeFileSync(altPath, JSON.stringify(merged));
+      console.log(`base.json manifest (${baseBucket}) regions: ${merged.regions.length}`);
+    } else console.log(`[WARN] base.json manifest bucket ${baseBucket} 不存在`);
+  } else console.log('base.json 沒有指向其他 manifest bucket');
+}
+
 // 5) 更新 replay bundle 裡注入的 __DEP 表（否則 zn() 會用舊雜湊蓋掉 manifest 的條目）
 const replayFile = path.join(SITE, 'assets', fs.readdirSync(path.join(SITE, 'assets')).find((f) => /^replay-.*\.js$/.test(f)));
 let rb = fs.readFileSync(replayFile, 'utf8');

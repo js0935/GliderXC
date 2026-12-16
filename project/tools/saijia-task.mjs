@@ -1,8 +1,8 @@
 // saijia-task.mjs — 建立真正的賽嘉任務（航點在我們的地形上）並設為預設
 // 原本的任務是巴西的（Agudo/Falso Cume/Jomar/Canelinha），航點在地圖外。
 import fs from 'node:fs';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-N6X5D4u0.js';
-const AB = 'D:/GliderXC/site/assets/abertura-By0yitNT.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js';
+const AB = 'D:/GliderXC/site/assets/abertura-4gjVubLe.js';
 
 // 航點經緯度必須用「遊戲換算世界座標所用的原點」= 地圖定義的 origin（仍是巴西座標）
 const LAT0 = -27.7175, LON0 = -48.78;

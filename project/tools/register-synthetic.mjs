@@ -8,7 +8,7 @@ const A = 'D:/GliderXC/site/assets';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const ID = 'sintetico';
-const AB = `${A}/abertura-By0yitNT.js`;
+const AB = `${A}/abertura-4gjVubLe.js`;
 
 // 取 clone 套件頂層 catalog 的 hash（供 research.catalogSHA256）
 const topCat = `${SITE}/_data/6cee85e27f13897b18e1/catalog/${ID}.json`;
@@ -39,11 +39,11 @@ if (!fs.existsSync(mapas)) {
 
 // i18n
 for (const [f, ins] of Object.entries({
-  'abertura-By0yitNT.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
-  'en--xPoCD1P.js': `"mapas.${ID}.nome":\`Synthetic\`,"mapas.${ID}.sub":\`Demo\`,`,
-  'es-hPSkxafO.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
-  'ja-kS38eUKL.js': `"mapas.${ID}.nome":\`合成\`,"mapas.${ID}.sub":\`デモ\`,`,
-  'zh-Hant-DZj_nn5s.js': `"mapas.${ID}.nome":"合成地圖","mapas.${ID}.sub":"示範",`
+  'abertura-4gjVubLe.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
+  'en-zZIZZhu2.js': `"mapas.${ID}.nome":\`Synthetic\`,"mapas.${ID}.sub":\`Demo\`,`,
+  'es-arPCsXGk.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
+  'ja-2fxOGFrf.js': `"mapas.${ID}.nome":\`合成\`,"mapas.${ID}.sub":\`デモ\`,`,
+  'zh-Hant-yuMxSgLu.js': `"mapas.${ID}.nome":"合成地圖","mapas.${ID}.sub":"示範",`
 })) {
   const p = `${A}/${f}`;
   let s = fs.readFileSync(p, 'utf8');

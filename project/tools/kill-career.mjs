@@ -1,7 +1,7 @@
 // kill-career.mjs — 移除「巴西橫越」職涯模組（它在模組初始化時硬要 rampa queimado/canelinha）
 // 使用者只要飛賽嘉，這個職涯表用不到；留著會在啟動時丟 `Rampa regional desconhecida`。
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js';
+const P = 'D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js';
 let t = fs.readFileSync(P, 'utf8');
 const at = t.indexOf('cM=Object.freeze({id:`brasil`');
 if (at < 0) { console.log('找不到 cM（可能已處理）'); process.exit(0); }

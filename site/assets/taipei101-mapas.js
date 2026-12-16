@@ -1,1 +1,0 @@
-var e={versao:1,regiao:`taipei101`,mapas:[{id:`taipei101`,nome:`mapas.taipei101.nome`,sub:`mapas.taipei101.sub`,rampas:[`taipei101-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"taipei101-rampa":`2026-09-16`}}]};export{e as default};

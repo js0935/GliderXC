@@ -2,7 +2,7 @@
 // 複數值（{one:..,other:..}）保留為物件；其餘為字串
 import fs from 'node:fs';
 
-const src = fs.readFileSync('site/assets/en--xPoCD1P.js', 'utf8');
+const src = fs.readFileSync('site/assets/en-zZIZZhu2.js', 'utf8');
 const dict = Object.create(null);
 const reObj = /"([A-Za-z0-9.\-]+)":\{((?:\w+:`(?:[^`\\])*`)(?:,\w+:`(?:[^`\\])*`)*)\}/g;
 const reStr = /"([A-Za-z0-9.\-]+)":`((?:[^`\\])*)`/g;

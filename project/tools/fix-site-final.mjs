@@ -7,9 +7,9 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const JOGO = `${SITE}/assets/jogo-menu-yoPJTj7U.js`;
+const JOGO = `${SITE}/assets/jogo-menu-uMYaKk92.js`;
 
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-N6X5D4u0.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Cd-_07wP.js`, 'utf8');
 const dt = {};
 for (const pair of js.match(/Dt=\{([^}]*)\}/)[1].split(',')) {
   const m = pair.match(/^\s*[`"]([^`"]+)[`"]\s*:\s*[`"]([0-9a-f]{64})[`"]\s*$/);

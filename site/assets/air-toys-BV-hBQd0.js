@@ -1,4 +1,4 @@
-import{Dn as e,Or as t,Pr as n,Xa as r}from"./abertura-By0yitNT.js";import{Bs as i,Gp as a,Km as o,Lp as s,Mp as c,Op as l,Pm as u,Ts as d,Yf as f,fm as p,fo as m,fp as h,hm as g,jm as _,kp as v,mm as y,ph as b,pp as x,ym as S,yp as C}from"./jogo-comum-N6X5D4u0.js";import{Ls as w}from"./jogo-menu-yoPJTj7U.js";var T=i.samplesPerFrame;function E(e){e.onBeforeCompile=e=>{Object.assign(e.uniforms,m),e.vertexShader=e.vertexShader.replace(`#include <common>`,`#include <common>
+import{Dn as e,Or as t,Pr as n,Xa as r}from"./abertura-4gjVubLe.js";import{Bs as i,Gp as a,Km as o,Lp as s,Mp as c,Op as l,Pm as u,Ts as d,Yf as f,fm as p,fo as m,fp as h,hm as g,jm as _,kp as v,mm as y,ph as b,pp as x,ym as S,yp as C}from"./jogo-comum-Cd-_07wP.js";import{Ls as w}from"./jogo-menu-uMYaKk92.js";var T=i.samplesPerFrame;function E(e){e.onBeforeCompile=e=>{Object.assign(e.uniforms,m),e.vertexShader=e.vertexShader.replace(`#include <common>`,`#include <common>
 varying float vSeedPhase;`).replace(`#include <project_vertex>`,`#include <project_vertex>
 {
   vec3 seedAt = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;

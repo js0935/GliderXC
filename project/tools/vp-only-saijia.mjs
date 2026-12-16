@@ -1,6 +1,6 @@
 // vp-only-saijia.mjs — 把 Vp 只留賽嘉一個條目（其他目錄項目會一起被驗證，缺 grid 就炸）
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/abertura-By0yitNT.js';
+const P = 'D:/GliderXC/site/assets/abertura-4gjVubLe.js';
 let t = fs.readFileSync(P, 'utf8');
 
 const start = t.indexOf('Vp={');

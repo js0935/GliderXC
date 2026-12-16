@@ -1,6 +1,6 @@
 // instrument-air5.mjs — 在 jogo-menu 的 prepare() 記錄 worker 建出的 air 內容
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js';
+const P = 'D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js';
 let t = fs.readFileSync(P, 'utf8');
 let n = 0;
 const FROM = 'try{let e=await this.airWorker.build(this.options.terrain,t,this.adjust);this.adjusted={from:t,adjust:this.adjust,model:e.model},r=e.air}';

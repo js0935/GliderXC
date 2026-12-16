@@ -15,7 +15,7 @@ node project/tools/restore-seed.mjs $Seed 2>&1 | Select-Object -Last 2
 
 node project/tools/build-taiwan-maps.mjs 2>&1 | Select-Object -Last 6
 
-$sites = @('taipei101','dulan','hehuanshan','lalashan','wuzhishan','liushishan','chikeshan','longpan','dagangshan','baguashan','mingde','taimali','luye','puli','waiao','wanli')
+$sites = @('datunshan','dulan','hehuanshan','lalashan','wuzhishan','liushishan','chikeshan','longpan','dagangshan','baguashan','mingde','taimali','luye','puli','waiao','wanli')
 foreach ($s in $sites) { node project/tools/gen-site-fino.mjs $s 2>&1 | Select-Object -Last 1 }
 foreach ($s in $sites) { node project/tools/gen-site-distant.mjs $s 2>&1 | Select-Object -Last 1 }
 node project/tools/publish-site-game.mjs 2>&1 | Select-Object -Last 2

@@ -1,0 +1,1 @@
+var e={versao:1,regiao:`datunshan`,mapas:[{id:`datunshan`,nome:`mapas.datunshan.nome`,sub:`mapas.datunshan.sub`,rampas:[`datunshan-rampa`],dias:[`2026-09-16`],padrao:`2026-09-16`,padraoPorRampa:{"datunshan-rampa":`2026-09-16`}}]};export{e as default};

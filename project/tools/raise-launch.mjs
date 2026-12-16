@@ -2,12 +2,12 @@
 // 原廠預設只給 6 m，離開坡面就貼地；這是遊戲自己的設定（1–200 m 可調），不是改玩法。
 import fs from 'node:fs';
 const FILES = [
-  'D:/GliderXC/site/assets/jogo-comum-N6X5D4u0.js',
+  'D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js',
   'D:/GliderXC/site/assets/house-build-worker-Chcbw6J0.js',
   'D:/GliderXC/site/assets/training-prepare-worker-1Hqtrd94.js',
   'D:/GliderXC/site/assets/air-worker-DziDIOvm.js',
-  'D:/GliderXC/site/assets/abertura-By0yitNT.js',
-  'D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js'
+  'D:/GliderXC/site/assets/abertura-4gjVubLe.js',
+  'D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js'
 ];
 let total = 0;
 for (const f of FILES) {

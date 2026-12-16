@@ -887,8 +887,8 @@ OK
 
 ## 2026-12-16 追加
 
-- 新增站點 `taipei101`（台北101）：DEM N24E121+N25E121、height/landcover/relief/fino/distant/visual/AR、day 套件、objectives、Cx、Vp、mapas、i18n、replay manifest、__DEP
-- 台北101 地表都市化：landcover 規則 h<=3 water(11) / h<25 urban(24) / h<150 field(12) / else forest(3)
+- 新增站點 `datunshan`（大屯山）：DEM N25E121、height/landcover/relief/fino/distant/visual/AR、day 套件、objectives、Cx、Vp、mapas、i18n、replay manifest、__DEP
+- 大屯山 地表都市化：landcover 規則 h<=3 water(11) / h<25 urban(24) / h<150 field(12) / else forest(3)
 - 16 站地標：`__landmark(scene,id)`（jogo-comum）＋ `__LM` 表；飛行（main）與重播（replay）都掛
 - 重播軌跡線：regional 場景建立 trail 並每幀 update
 - 修 15 站 objectives 的 pico 座標（原本是賽嘉/巴西座標）

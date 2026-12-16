@@ -16,12 +16,11 @@
 
 ## 站點
 
-賽嘉飛行場（屏東）、**台北101**、都蘭山、合歡山武嶺、拉拉山、五指山、六十石山、赤科山、龍磐公園、
+賽嘉飛行場（屏東）、**大屯山**、都蘭山、合歡山武嶺、拉拉山、五指山、六十石山、赤科山、龍磐公園、
 大崗山、八卦山、明德水庫、太麻里金針山、鹿野高台、埔里虎頭山、外澳飛行基地、萬里翡翠灣。
 每站 extentM = 28,800 × 21,600 m（4 × 3 個 7,200 m tile）。
 
-每站有一個地標（程序化模型，飛行與重播都看得到）：台北101 是 8 段竹節塔＋尖塔（502 m），
-合歡山武嶺是牌樓，賽嘉是看板，其餘 13 站是主峰三角點石碑。
+每站有一個地標（程序化模型，飛行與重播都看得到）：合歡山武嶺是牌樓，賽嘉是看板，其餘 14 站是主峰三角點石碑。
 
 ## 地形資料來源
 
@@ -62,11 +61,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 - 全螢幕、鎖定橫向、介面全繁體中文
 - 移除 Google 登入；商店購買失敗視為已擁有；解鎖全部機翼／吊帶／類別
 - 移除「最新消息」、成績頁籤／排行榜、朋友區塊（保留個人檔案頁籤入口）
-- 16 站地形（賽嘉 + 15 站 + 台北101）、熱氣流、其他飛傘、站點專屬 objectives
+- 16 站地形（賽嘉 + 15 站，含大屯山）、熱氣流、其他飛傘、站點專屬 objectives
 - 修好站點起飛（research runtime 的 ground wrapper、ready() 繞過 fine 接觸地形）
 - 站點重播：自動掛 world/visual 視覺層（MGVS tiles，project/tools/mgvs.mjs）
 - 重播頁加飛行軌跡線（regional 場景也有 trail）
-- 台北101：新站點（DEM N24E121 + N25E121），地表都市化（盆地灰、河流藍）
+- 大屯山：新站點（DEM N25E121），地表都市化（盆地灰、河流藍）
 - 16 站地標（塔／牌樓／看板／三角點石碑）
 - 快取對策：改過的 bundle 一律換內容雜湊檔名；_data/*.json 用 cache:no-store；
   manifest.json 加時間戳查詢字串（避免瀏覽器快取舊 manifest 造成「即將推出」）
@@ -132,11 +131,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project/apk-project/build-ap
 | clone 後不含 site/_data | ✅ 實測（1,266 檔）|
 | 種子包還原 | ✅ 實測（2,312 檔 / 2,432 個 hash 目錄）|
 | 賽嘉主地圖檔案完整 | ✅ 986 檔全部存在 |
-| 16 站飛行（headless Chromium）| ✅ 逐站起飛成功（含台北101）|
-| 站點重播 | ✅ 15 站 + 賽嘉 + 台北101，0 筆「indisponível para o replay」|
+| 16 站飛行（headless Chromium）| ✅ 逐站起飛成功（含大屯山）|
+| 站點重播 | ✅ 16 站，0 筆「indisponível para o replay」|
 | 重播軌跡線 | ✅ regional 場景有 trail（parent: Scene、line/casing/marks）|
 | 地標 | ✅ __landmark(scene, id) 在飛行與重播都掛上（16 站）|
-| 地表都市化（台北101）| ✅ landcover 24(urban)/11(water)/3(forest)/12(field) |
+| 地表都市化（大屯山）| ✅ landcover 24(urban)/11(water)/3(forest)/12(field) |
 | 乾淨環境「clone + 種子包 → 17 站」| ⏳ 待重跑（工具路徑已修，種子包待更新）|
 | APK 可安裝、可飛、可重播 | ✅ 手機實測（16 站、賽嘉＋站點重播）|
 

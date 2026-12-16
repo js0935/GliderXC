@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js";
+const J="D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js";
 let t=fs.readFileSync(J,"utf8");
 const from=";try{let __th=r&&(r.thermals??r.thermal);let __info=";
 const to="catch(__e){console.log(`[AIR5] log err `+__e.message)}";

@@ -6,8 +6,8 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const BUNDLE = `${SITE}/assets/jogo-comum-N6X5D4u0.js`;
-const JOGO = `${SITE}/assets/jogo-menu-yoPJTj7U.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-Cd-_07wP.js`;
+const JOGO = `${SITE}/assets/jogo-menu-uMYaKk92.js`;
 
 const NX = 961, NY = 721, CELL = 30, X0 = -12000, Y0 = -12000;
 const LAT0 = -27.7175, LON0 = -48.78;          // 地圖 origin（Rt 換算用）

@@ -1,4 +1,4 @@
-// gen-zh.mjs — 合併 i18n/zh-parts\*.json → 檢查覆蓋率 → 產生 site/assets/zh-Hant-DZj_nn5s.js
+// gen-zh.mjs — 合併 i18n/zh-parts\*.json → 檢查覆蓋率 → 產生 site/assets/zh-Hant-yuMxSgLu.js
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,5 +31,5 @@ if (missing.length) console.log(`缺 ${missing.length} 個 key（會退回葡文
 if (extra.length) throw new Error(`多出 ${extra.length} 個 en 沒有的 key：${extra.slice(0, 10).join(', ')}`);
 
 const js = 'var J=' + JSON.stringify(zh) + ';export{J as default};\n';
-fs.writeFileSync('site/assets/zh-Hant-DZj_nn5s.js', js, 'utf8');
-console.log(`zh-Hant-DZj_nn5s.js 已產生：${zhKeys.length} keys（en 共 ${enKeys.length}），大小 ${(js.length / 1024).toFixed(0)} KB`);
+fs.writeFileSync('site/assets/zh-Hant-yuMxSgLu.js', js, 'utf8');
+console.log(`zh-Hant-yuMxSgLu.js 已產生：${zhKeys.length} keys（en 共 ${enKeys.length}），大小 ${(js.length / 1024).toFixed(0)} KB`);

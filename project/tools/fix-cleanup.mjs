@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-yoPJTj7U.js";
+const J="D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js";
 let t=fs.readFileSync(J,"utf8");
 const bad="r=e.airtry{";
 if(t.includes(bad)){t=t.replace(bad,"r=e.air;try{");fs.writeFileSync(J,t,"utf8");console.log("修 jogo-menu: r=e.air;try{");}

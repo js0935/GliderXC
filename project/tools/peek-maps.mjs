@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const s=fs.readFileSync("D:/GliderXC/site/assets/abertura-By0yitNT.js","utf8");
+const s=fs.readFileSync("D:/GliderXC/site/assets/abertura-4gjVubLe.js","utf8");
 const i=s.indexOf("var wl=");
 console.log("wl @",i);
 const seg=s.slice(i,i+300);

@@ -14,8 +14,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DEM_DIR = path.join(ROOT, 'dem');
 const A = `${SITE}/assets`;
-const BUNDLE = `${A}/jogo-comum-N6X5D4u0.js`;
-const AB = `${A}/abertura-By0yitNT.js`;
+const BUNDLE = `${A}/jogo-comum-Cd-_07wP.js`;
+const AB = `${A}/abertura-4gjVubLe.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -54,7 +54,7 @@ const SITES = [
   { id: 'wuzhishan',   zh: '五指山',         lat: 25.1167, lon: 121.6333, launch: '五指山起飛場', elev: 400,  land: [25.1080, 121.6260], landElev: 150 },
   { id: 'lalashan',    zh: '拉拉山',         lat: 24.7167, lon: 121.4333, launch: '拉拉山起飛場', elev: 1500, land: [24.7080, 121.4260], landElev: 800 },
   { id: 'hehuanshan',  zh: '合歡山武嶺',     lat: 24.1333, lon: 121.2833, launch: '武嶺起飛場',   elev: 2900, land: [24.1250, 121.2760], landElev: 2200 },
-  { id: 'taipei101',  zh: '台北101',     lat: 25.0339, lon: 121.5645, launch: '台北101起飛場', elev: 300,  land: [25.02, 121.55], landElev: 10 },
+  { id: 'datunshan', zh: '大屯山',       lat: 25.1757, lon: 121.5235, launch: '大屯山起飛場', elev: 1090, land: [25.16, 121.50], landElev: 100 },
   { id: 'dulan',       zh: '都蘭山',         lat: 22.8667, lon: 121.1833, launch: '都蘭山起飛場', elev: 1000, land: [22.8580, 121.1760], landElev: 100 },
 ];
 
@@ -361,22 +361,22 @@ for (const s of todo) {
     `rampas:[\`${s.id}-rampa\`],dias:[\`${DAY}\`],padrao:\`${DAY}\`,padraoPorRampa:{"${s.id}-rampa":\`${DAY}\`}}]};export{e as default};\n`);
 
   const i18n = {
-    'abertura-By0yitNT.js': [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台灣\`,`],
-    'en--xPoCD1P.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`Taiwan\`,`],
-    'es-hPSkxafO.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`Taiwán\`,`],
-    'ja-kS38eUKL.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台湾\`,`],
-    'zh-Hant-DZj_nn5s.js':           [`"mapas.${s.id}.nome":"${s.zh}","mapas.${s.id}.sub":"台灣",`]
+    'abertura-4gjVubLe.js': [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台灣\`,`],
+    'en-zZIZZhu2.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`Taiwan\`,`],
+    'es-arPCsXGk.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`Taiwán\`,`],
+    'ja-2fxOGFrf.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台湾\`,`],
+    'zh-Hant-yuMxSgLu.js':           [`"mapas.${s.id}.nome":"${s.zh}","mapas.${s.id}.sub":"台灣",`]
   };
   for (const [f, arr] of Object.entries(i18n)) {
     const p = `${A}/${f}`;
     if (!fs.existsSync(p)) continue;
-    let t = f === 'abertura-By0yitNT.js' ? ab : fs.readFileSync(p, 'utf8');
+    let t = f === 'abertura-4gjVubLe.js' ? ab : fs.readFileSync(p, 'utf8');
     if (t.includes(`mapas.${s.id}.nome`)) continue;
     const anchor = '"mapas.florianopolis.nome"';
     const i = t.indexOf(anchor);
     if (i < 0) { console.log(`  i18n 錨點缺失 ${f}`); continue; }
     t = t.slice(0, i) + arr[0] + t.slice(i);
-    if (f === 'abertura-By0yitNT.js') ab = t; else fs.writeFileSync(p, t, 'utf8');
+    if (f === 'abertura-4gjVubLe.js') ab = t; else fs.writeFileSync(p, t, 'utf8');
   }
   console.log(`  完成 ${s.id}`);
 }

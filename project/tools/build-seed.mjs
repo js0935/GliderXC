@@ -1,6 +1,6 @@
 // build-seed.mjs — rebuild the Release seed tarball source from site/_data
 // Includes: every catalog/**/*.json, research/sc (deployment + regions/queimado + days),
-//           research/dulan/days/2026-09-16 (shared day payload), models, research/taipei101 catalogs
+//           research/dulan/days/2026-09-16 (shared day payload), models, research/datunshan catalogs
 import fs from "node:fs";
 import path from "node:path";
 
