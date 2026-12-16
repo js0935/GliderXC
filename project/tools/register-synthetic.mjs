@@ -8,7 +8,7 @@ const A = 'D:/GliderXC/site/assets';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const ID = 'sintetico';
-const AB = `${A}/abertura-4JUVf9UJ.js`;
+const AB = `${A}/abertura-0_BxlDdm.js`;
 
 // 取 clone 套件頂層 catalog 的 hash（供 research.catalogSHA256）
 const topCat = `${SITE}/_data/6cee85e27f13897b18e1/catalog/${ID}.json`;
@@ -39,7 +39,7 @@ if (!fs.existsSync(mapas)) {
 
 // i18n
 for (const [f, ins] of Object.entries({
-  'abertura-4JUVf9UJ.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
+  'abertura-0_BxlDdm.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
   'en-CNPzdLpQ.js': `"mapas.${ID}.nome":\`Synthetic\`,"mapas.${ID}.sub":\`Demo\`,`,
   'es-CpEabkSI.js': `"mapas.${ID}.nome":\`Sintetico\`,"mapas.${ID}.sub":\`Demo\`,`,
   'ja-CaD_EBpq.js': `"mapas.${ID}.nome":\`合成\`,"mapas.${ID}.sub":\`デモ\`,`,
@@ -55,7 +55,7 @@ for (const [f, ins] of Object.entries({
 }
 
 // 起飛場可用（直飛）
-const MAIN = `${A}/main-S3MhsUok.js`;
+const MAIN = `${A}/main-kVQuawoa.js`;
 let mc = fs.readFileSync(MAIN, 'utf8');
 const oldA = 'available:e.id===`cambirela-rampa`?!0:(C?e.id===O:e.available)';
 if (mc.includes(oldA)) {

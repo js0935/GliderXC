@@ -20,7 +20,7 @@ $Origin   = 'https://gliderxc.com'
 $LogPath  = Join-Path $PSScriptRoot 'mirror-log.txt'
 $StopFile = Join-Path $PSScriptRoot 'STOP-MIRROR.txt'
 
-# 資料地圖（邏輯名稱 → 目錄 SHA-256）。來源：site\jogo-comum-CwYuAyj0.js 內建的 Dt 表。
+# 資料地圖（邏輯名稱 → 目錄 SHA-256）。來源：site\jogo-comum-4y-ItrbV.js 內建的 Dt 表。
 # 順序＝下載順序：小檔與地形先，重現「真實的一天」次之，其餘日子最後。
 $Catalogs = [ordered]@{
   'base'                         = '8966eba539263101de4fd68b691d7eebf4e2d7c658958dd28f5ad0a5f17ba634'

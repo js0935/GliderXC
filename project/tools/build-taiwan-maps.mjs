@@ -14,8 +14,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DEM_DIR = path.join(ROOT, 'dem');
 const A = `${SITE}/assets`;
-const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;
-const AB = `${A}/abertura-4JUVf9UJ.js`;
+const BUNDLE = `${A}/jogo-comum-4y-ItrbV.js`;
+const AB = `${A}/abertura-0_BxlDdm.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -360,7 +360,7 @@ for (const s of todo) {
     `rampas:[\`${s.id}-rampa\`],dias:[\`${DAY}\`],padrao:\`${DAY}\`,padraoPorRampa:{"${s.id}-rampa":\`${DAY}\`}}]};export{e as default};\n`);
 
   const i18n = {
-    'abertura-4JUVf9UJ.js': [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台灣\`,`],
+    'abertura-0_BxlDdm.js': [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台灣\`,`],
     'en-CNPzdLpQ.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`Taiwan\`,`],
     'es-CpEabkSI.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`Taiwán\`,`],
     'ja-CaD_EBpq.js':       [`"mapas.${s.id}.nome":\`${s.zh}\`,"mapas.${s.id}.sub":\`台湾\`,`],
@@ -369,13 +369,13 @@ for (const s of todo) {
   for (const [f, arr] of Object.entries(i18n)) {
     const p = `${A}/${f}`;
     if (!fs.existsSync(p)) continue;
-    let t = f === 'abertura-4JUVf9UJ.js' ? ab : fs.readFileSync(p, 'utf8');
+    let t = f === 'abertura-0_BxlDdm.js' ? ab : fs.readFileSync(p, 'utf8');
     if (t.includes(`mapas.${s.id}.nome`)) continue;
     const anchor = '"mapas.florianopolis.nome"';
     const i = t.indexOf(anchor);
     if (i < 0) { console.log(`  i18n 錨點缺失 ${f}`); continue; }
     t = t.slice(0, i) + arr[0] + t.slice(i);
-    if (f === 'abertura-4JUVf9UJ.js') ab = t; else fs.writeFileSync(p, t, 'utf8');
+    if (f === 'abertura-0_BxlDdm.js') ab = t; else fs.writeFileSync(p, t, 'utf8');
   }
   console.log(`  完成 ${s.id}`);
 }

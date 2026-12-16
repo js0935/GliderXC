@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-4y-ItrbV.js`, 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const get = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:\\s*[`"]([0-9a-f]{64})[`"]'));

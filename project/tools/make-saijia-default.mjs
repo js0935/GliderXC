@@ -8,8 +8,8 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const A = `${SITE}/assets`;
-const AB = `${A}/abertura-4JUVf9UJ.js`;
-const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;
+const AB = `${A}/abertura-0_BxlDdm.js`;
+const BUNDLE = `${A}/jogo-comum-4y-ItrbV.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -108,9 +108,9 @@ if (!js.includes('`saijia-default`')) {
 }
 
 // i18n 名稱
-for (const f of ['zh-Hant.js', 'abertura-4JUVf9UJ.js']) {
+for (const f of ['zh-Hant.js', 'abertura-0_BxlDdm.js']) {
   const p = `${A}/${f}`;
-  let s = f === 'abertura-4JUVf9UJ.js' ? ab : fs.readFileSync(p, 'utf8');
+  let s = f === 'abertura-0_BxlDdm.js' ? ab : fs.readFileSync(p, 'utf8');
   if (!s.includes('mapas.queimado-sc.nome')) {
     const anchor = '"mapas.florianopolis.nome"';
     const i = s.indexOf(anchor);
@@ -121,7 +121,7 @@ for (const f of ['zh-Hant.js', 'abertura-4JUVf9UJ.js']) {
       s = s.slice(0, i) + ins + s.slice(i);
     }
   }
-  if (f === 'abertura-4JUVf9UJ.js') ab = s; else fs.writeFileSync(p, s, 'utf8');
+  if (f === 'abertura-0_BxlDdm.js') ab = s; else fs.writeFileSync(p, s, 'utf8');
 }
 
 fs.writeFileSync(AB, ab, 'utf8');

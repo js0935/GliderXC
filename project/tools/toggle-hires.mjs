@@ -1,6 +1,6 @@
 ﻿import fs from "node:fs";
 const DATA="D:/GliderXC/site/_data";
-const js=fs.readFileSync("D:/GliderXC/site/assets/jogo-comum-CwYuAyj0.js","utf8");
+const js=fs.readFileSync("D:/GliderXC/site/assets/jogo-comum-4y-ItrbV.js","utf8");
 const dt={};
 for(const pair of js.match(/Dt=\{([^}]*)\}/)[1].split(",")){
   const m=pair.match(/^\s*[`"]([^`"]+)[`"]\s*:\s*[`"]([0-9a-f]{64})[`"]\s*$/);

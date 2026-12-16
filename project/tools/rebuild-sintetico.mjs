@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const BUNDLE = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-4y-ItrbV.js`;
 const NEW = 'research/sintetico';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);

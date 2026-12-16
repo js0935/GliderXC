@@ -4,8 +4,8 @@ import { execFileSync } from 'node:child_process';
 const APK = 'D:/GliderXC/build/dist/GliderXC-offline-debug.apk';
 const DEST = 'D:/GliderXC/site/assets';
 const FILES = [
-  'abertura-4JUVf9UJ.js',
-  'jogo-comum-CwYuAyj0.js',
+  'abertura-0_BxlDdm.js',
+  'jogo-comum-4y-ItrbV.js',
   'jogo-menu-BYlvFfzl.js',
   'air-worker-DziDIOvm.js',
   'house-build-worker-Chcbw6J0.js',

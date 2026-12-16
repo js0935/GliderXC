@@ -8,8 +8,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DEM_DIR = path.join(ROOT, 'dem');
 const A = `${SITE}/assets`;
-const BUNDLE = `${A}/jogo-comum-CwYuAyj0.js`;
-const AB = `${A}/abertura-4JUVf9UJ.js`;
+const BUNDLE = `${A}/jogo-comum-4y-ItrbV.js`;
+const AB = `${A}/abertura-0_BxlDdm.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 
@@ -207,7 +207,7 @@ if (!fs.existsSync(mapas)) {
   console.log('mapas：已產生');
 }
 for (const [f, ins2] of Object.entries({
-  'abertura-4JUVf9UJ.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台灣\`,`,
+  'abertura-0_BxlDdm.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台灣\`,`,
   'en-CNPzdLpQ.js': `"mapas.${id}.nome":\`${id}\`,"mapas.${id}.sub":\`Taiwan\`,`,
   'es-CpEabkSI.js': `"mapas.${id}.nome":\`${id}\`,"mapas.${id}.sub":\`Taiwán\`,`,
   'ja-CaD_EBpq.js': `"mapas.${id}.nome":\`${zhName}\`,"mapas.${id}.sub":\`台湾\`,`,

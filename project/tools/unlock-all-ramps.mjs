@@ -5,7 +5,7 @@
 // 站點能否飛行現在由 manifest.regionalTests + researchReady() 正確判定，
 // 請改用 tools/fix-regional-tests.mjs 修正套件登錄，不要再改 available。
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/main-S3MhsUok.js';
+const P = 'D:/GliderXC/site/assets/main-kVQuawoa.js';
 const t = fs.readFileSync(P, 'utf8');
 if (t.includes('available:!0')) {
   console.error('⚠ 偵測到 available:!0，請手動還原為 available:C?e.id===O:e.available');

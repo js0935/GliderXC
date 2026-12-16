@@ -31,7 +31,7 @@ if (!ID || !NAME || !LID || !LNAME || !Number.isFinite(LAT) || !Number.isFinite(
 const ALL_DAYS = ['2026-09-16', '2024-10-31', '2024-10-13', '2024-04-06', '2022-09-24', '2021-10-25'];
 
 // ---------- 1) Vp 註冊 ----------
-const AB = `${A}/abertura-4JUVf9UJ.js`;
+const AB = `${A}/abertura-0_BxlDdm.js`;
 let ab = fs.readFileSync(AB, 'utf8');
 if (ab.includes(`\`${ID}.json\``)) {
   console.log('Vp：已註冊');
@@ -71,7 +71,7 @@ if (!jm.includes('cambirela-mapas.js')) {
 
 // ---------- 4) i18n ----------
 const dicts = {
-  'abertura-4JUVf9UJ.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
+  'abertura-0_BxlDdm.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
   'en-CNPzdLpQ.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
   'es-CpEabkSI.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,
   'ja-CaD_EBpq.js': `"mapas.${ID}.nome":\`${NAME}\`,"mapas.${ID}.sub":\`${LNAME}\`,`,

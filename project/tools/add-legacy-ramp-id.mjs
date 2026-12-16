@@ -1,7 +1,7 @@
 // add-legacy-ramp-id.mjs — 讓 Vp 的賽嘉條目同時提供 legacy 起飛場 id `rampa`
 // Nm() 從 Vp 找 launches[].id；App 內部（預設任務/舊存檔）用的是 `rampa`。
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/abertura-4JUVf9UJ.js';
+const P = 'D:/GliderXC/site/assets/abertura-0_BxlDdm.js';
 let t = fs.readFileSync(P, 'utf8');
 
 const at = t.indexOf('Vp={');

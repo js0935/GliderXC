@@ -6,8 +6,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
 const MAN = `${DATA}/ee864532555238e0c644/manifest.json`;
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-CwYuAyj0.js`, 'utf8');
-const ab = fs.readFileSync(`${SITE}/assets/abertura-4JUVf9UJ.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-4y-ItrbV.js`, 'utf8');
+const ab = fs.readFileSync(`${SITE}/assets/abertura-0_BxlDdm.js`, 'utf8');
 const dtBody = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dtBody.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

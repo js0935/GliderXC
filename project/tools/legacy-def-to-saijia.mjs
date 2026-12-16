@@ -1,8 +1,8 @@
 // legacy-def-to-saijia.mjs — 改寫 abertura 裡硬編碼的 legacy 地圖定義 wl（App 真正載入的那張）
 import fs from 'node:fs';
 
-const AB = 'D:/GliderXC/site/assets/abertura-4JUVf9UJ.js';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-CwYuAyj0.js';
+const AB = 'D:/GliderXC/site/assets/abertura-0_BxlDdm.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-4y-ItrbV.js';
 let ab = fs.readFileSync(AB, 'utf8');
 let js = fs.readFileSync(BUNDLE, 'utf8');
 

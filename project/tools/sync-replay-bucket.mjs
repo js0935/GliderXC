@@ -135,9 +135,49 @@ for (const site of sites) {
   console.log(`${site.padEnd(12)} 連結 ${String(n).padStart(3)} 檔  terrain=${game.contact.terrainSha256.slice(0, 12)}  game=${H20(sha256(gameBuf))}`);
 }
 
+// 3b) 賽嘉（santa-catarina）也同步進預設 bucket，讓賽嘉飛行的重播也能載入
+let scEntry = null;
+{
+  const scTop = 'research/sc';
+  const scCat = readCat(scTop);
+  if (scCat) {
+    const gShort = scCat.files['game.json'];
+    const gBuf = fs.readFileSync(srcPath(scTop, 'game.json', gShort));
+    const game = JSON.parse(gBuf.toString('utf8'));
+    const regionKey = game.map.assets.region; // research/sc/regions/queimado
+    let n = 0;
+    const regCat = readCat(regionKey);
+    if (regCat) {
+      for (const [rel, sh] of Object.entries(regCat.files)) {
+        if (rel.startsWith('world/ar/')) continue;
+        if (link(srcPath(regionKey, rel, sh), path.join(BASE, regionKey, rel))) n++;
+      }
+    }
+    for (const rel of ['game.json', 'visual.json', 'accepted.json', 'map-descriptors.json']) {
+      const sh = scCat.files[rel];
+      if (sh && link(srcPath(scTop, rel, sh), path.join(BASE, scTop, rel))) n++;
+    }
+    for (const dk of Object.keys(dt).filter((k) => k.startsWith('research/sc/days/'))) {
+      const dc = readCat(dk);
+      const sh = dc?.files?.['package.json'];
+      if (sh && link(srcPath(dk, 'package.json', sh), path.join(BASE, dk, 'package.json'))) n++;
+    }
+    const visBuf = fs.readFileSync(srcPath(scTop, 'visual.json', scCat.files['visual.json']));
+    scEntry = {
+      regionId: 'santa-catarina',
+      terrainSha256: game.contact.terrainSha256,
+      deployment: { path: `${scTop}/game.json`, bytes: gBuf.length, sha256: sha256(gBuf) },
+      visual: { path: `${scTop}/visual.json`, bytes: visBuf.length, sha256: sha256(visBuf) },
+      path: regionKey,
+    };
+    totalLinked += n;
+    console.log(`SC(santa-catarina) 連結 ${String(n).padStart(3)} 檔  terrain=${game.contact.terrainSha256.slice(0, 12)}`);
+  }
+}
+
 // 4) 寫回 manifest.json（SC 4 筆 + 15 站）
-const nextMan = { ...man, regions: [...keepSc, ...siteEntries] };
-fs.writeFileSync(manifestPath, JSON.stringify(nextMan));
+const scEntries = keepSc.map((r) => (scEntry ? { ...r, path: scEntry.path, regional: { regionId: scEntry.regionId, terrainSha256: scEntry.terrainSha256, deployment: scEntry.deployment, visual: scEntry.visual } } : r));
+const nextMan = { ...man, regions: [...scEntries, ...siteEntries] };fs.writeFileSync(manifestPath, JSON.stringify(nextMan));
 console.log(`\nmanifest.json regions: ${keepSc.length} SC + ${siteEntries.length} 站 = ${nextMan.regions.length}`);
 
 // 5) 更新 replay bundle 裡注入的 __DEP 表（否則 zn() 會用舊雜湊蓋掉 manifest 的條目）
@@ -149,6 +189,11 @@ if (depStart < 0 || depEnd < 0) { console.log('[WARN] 找不到 __DEP 表，略�
 else {
   const dep = JSON.parse(rb.slice(depStart + 'var __DEP='.length, depEnd));
   let depChanged = 0;
+  if (scEntry) {
+    const next = { deployment: scEntry.deployment, visual: scEntry.visual };
+    if (JSON.stringify(dep['santa-catarina']) !== JSON.stringify(next)) depChanged++;
+    dep['santa-catarina'] = next;
+  }
   for (const e of siteEntries) {
     const prev = dep[e.regional.regionId];
     const next = { deployment: e.regional.deployment, visual: e.regional.visual };

@@ -6,4 +6,4 @@ if(i<0){console.log("not found");return}
 console.log(s.slice(Math.max(0,i-before),i+after).replace(/\n/g," "));
 };
 show("D:/GliderXC/site/assets/jogo-menu-BYlvFfzl.js","r=e.air;try{",120,400);
-show("D:/GliderXC/site/assets/main-S3MhsUok.js","reliefWind:!1}",100,200);
+show("D:/GliderXC/site/assets/main-kVQuawoa.js","reliefWind:!1}",100,200);

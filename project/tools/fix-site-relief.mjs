@@ -18,8 +18,8 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const JS = `${SITE}/assets/jogo-comum-CwYuAyj0.js`;
-const AB = `${SITE}/assets/abertura-4JUVf9UJ.js`;
+const JS = `${SITE}/assets/jogo-comum-4y-ItrbV.js`;
+const AB = `${SITE}/assets/abertura-0_BxlDdm.js`;
 
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const h20 = (h) => h.slice(0, 20);
