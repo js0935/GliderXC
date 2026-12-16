@@ -906,3 +906,9 @@ OK
 - 重播頁過濾已移除站點的飛行（launchId 不在 abertura 的 Vp 就跳過），舊 taipei101 紀錄不再出現在列表。
 - 重播 bundle 加輕量診斷 `REPLAY-NOMAP`（ctx／maps ids／failures），方便下次查。
 - 驗證：headless 大屯山起飛 hud=true；重播點飛行 failureHidden=true、playerHidden=false、clock 22:18:48、alt 1,238 m。
+
+## 2026-12-16 APK + 種子包 v4
+
+- APK：D:\GliderXC\build\dist\GliderXC-offline-debug.apk 2.49 GB（14:10），已覆蓋桌面；內含 16 站（含 datunshan）、0 個 taipei101、新 bundle（jogo-comum-Cd-_07wP / replay-LP9RpmRu / abertura-4gjVubLe / jogo-menu-uMYaKk92）
+- 縮小 APK：gen-site-day-package 不再把 weather/air 連結進各站自己的 day bucket（執行時 Mt()/Pt() 已導到 dulan 共用 bucket 543a3c3d…），站點 day bucket 只留 package.json，stage 6.40 → 4.79 GB
+- 種子包 v4：gliderxc-seed-2026-12.tar.gz 1,857.9 MB sha256 4714eaf8b8ad8cd7151bff40b2d4463d4f22eed9f8e4f5960cdb57ba3e933617（含 datunshan catalogs、兩份 20 站 manifest、無 taipei101）

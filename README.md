@@ -78,7 +78,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 repo 不含 `site/_data`（19 GB），但**完整重建所需的關鍵資料**放在 Release：
 
 ```
-gliderxc-seed-2026-12.tar.gz   2,312 檔 / 2.62 GB 未壓縮 → 1.81 GB 壓縮（sha256 38276890…0dfc）
+gliderxc-seed-2026-12.tar.gz   2,312 檔 / 2.62 GB 未壓縮 → 1.81 GB 壓縮（sha256 4714eaf8…33617）
 ├── _data/<hash>/catalog/**/*.json                  ← 全部 catalog（工具靠它解析 hash，缺一不可）
 ├── _data/<hash>/research/sc/                        ← 賽嘉部署（game/visual/accepted/map-descriptors）
 ├── _data/<hash>/research/sc/regions/queimado/       ← 賽嘉主地圖（986 檔，不含 world/ar）
