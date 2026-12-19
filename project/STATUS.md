@@ -922,3 +922,8 @@ OK
 - Cx 的 place：canelinha → 賽嘉北嶺、lagoa → 賽嘉東坡、praia-mole → 賽嘉南岸。
 - 重播卡片對應驗證：飛大屯山 + 都蘭山各一趟 → 列表 2 張卡，分別點擊各自播對（1,199 m / 1,240 m，failureHidden=true）。
 - bundle 換名：abertura-jXT5QeR3 / jogo-menu-AUj1-XpC / zh-Hant-XDKf3Hzw / replay-O2r5nl3x。
+
+## 2026-12-20 APK v5
+
+- APK：D:\GliderXC\build\dist\GliderXC-offline-debug.apk 2.49 GB（02:14），桌面已覆蓋；內含 site-picker.js（mini.html 已引用）、abertura-jXT5QeR3 / jogo-menu-AUj1-XpC / zh-Hant-XDKf3Hzw / replay-O2r5nl3x、datunshan 131 檔、0 個 taipei101
+- 乾淨環境重建（verify-clean.ps1 + 種子包 v4）通過：clone 1,266 檔 → restore 2,197 目錄 → build maps → fino/distant ×16 → publish → fix-site-relief → day package → ar → visual-all（16 站）→ publish → fix-visual-terrain-hash → sync-replay-bucket（__DEP 16、連結 1,983 檔）；在 8702 用 site-picker 切大屯山起飛 hud=true、0 個 4xx
