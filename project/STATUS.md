@@ -927,3 +927,13 @@ OK
 
 - APK：D:\GliderXC\build\dist\GliderXC-offline-debug.apk 2.49 GB（02:14），桌面已覆蓋；內含 site-picker.js（mini.html 已引用）、abertura-jXT5QeR3 / jogo-menu-AUj1-XpC / zh-Hant-XDKf3Hzw / replay-O2r5nl3x、datunshan 131 檔、0 個 taipei101
 - 乾淨環境重建（verify-clean.ps1 + 種子包 v4）通過：clone 1,266 檔 → restore 2,197 目錄 → build maps → fino/distant ×16 → publish → fix-site-relief → day package → ar → visual-all（16 站）→ publish → fix-visual-terrain-hash → sync-replay-bucket（__DEP 16、連結 1,983 檔）；在 8702 用 site-picker 切大屯山起飛 hud=true、0 個 4xx
+
+## 2026-12-20 收尾（C/D/E）
+
+- 站點按鈕：觸控區 62×44 px（原 52×30）；右上角有其他 UI（全螢幕角按鈕／dia 關閉鈕／選項關閉鈕…）時自動隱藏，起始畫面 0 重疊
+- 地標：三角點石碑加高（底座 3.2×0.7×3.2、碑身 1.6×5.2×1.6、紅帽 2.0×0.5×2.0，總高約 6.4 m，帽色 0xc0392b）；用 stub scene 驗證 datunshan 3 個 mesh、hehuanshan 牌樓 3 個、賽嘉看板 2 個，位置正確
+- zh-Hant 殘留字串清完（forclaz/planfait 6 條、MapBiomas 1 條）→ zh-Hant 內巴西/Agudo/法國字樣 0 筆
+- bundle 換名：abertura-o7pBDO5F / jogo-comum-_YuizaTG / jogo-menu-KMJ-CtTi / replay-axxqVXMg / zh-Hant-UcaAhqU5
+- APK v6：2.49 GB（02:57），桌面已覆蓋；site-picker.js 在、0 個 taipei101、datunshan 131 檔
+- 乾淨重建（verify-clean.ps1）再跑一次：通過；乾淨 clone（8702）用站點選擇器切大屯山起飛 hud=true、0 個 4xx
+- GitHub Release `v1.0-apk`：APK 因單檔 2 GiB 上限切成 .001（1.27 GB）＋ .002（1.22 GB）＋ JOIN-README.txt；整支 APK sha256 477ede40…9327a4
