@@ -912,3 +912,13 @@ OK
 - APK：D:\GliderXC\build\dist\GliderXC-offline-debug.apk 2.49 GB（14:10），已覆蓋桌面；內含 16 站（含 datunshan）、0 個 taipei101、新 bundle（jogo-comum-Cd-_07wP / replay-LP9RpmRu / abertura-4gjVubLe / jogo-menu-uMYaKk92）
 - 縮小 APK：gen-site-day-package 不再把 weather/air 連結進各站自己的 day bucket（執行時 Mt()/Pt() 已導到 dulan 共用 bucket 543a3c3d…），站點 day bucket 只留 package.json，stage 6.40 → 4.79 GB
 - 種子包 v4：gliderxc-seed-2026-12.tar.gz 1,857.9 MB sha256 4714eaf8b8ad8cd7151bff40b2d4463d4f22eed9f8e4f5960cdb57ba3e933617（含 datunshan catalogs、兩份 20 站 manifest、無 taipei101）
+
+## 2026-12-20 站點選擇器 + 巴西字樣清除
+
+- 新增 `site/assets/site-picker.js`（由 `site/mini.html` 載入）：右上角「站點」按鈕 → 17 個選項（賽嘉 + 16 站），選了之後設定 localStorage `micro-glider.mini.rampa` 並以 `?pesquisa=<site>:<site>-rampa` 重載；飛行中（#hud 顯示）自動隱藏。原本 UI 沒有任何站點切換入口，只有 URL 參數。
+- 驗證（headless）：按鈕出現、清單 17 項、點大屯山 → URL `?pesquisa=datunshan:datunshan-rampa`、開始畫面顯示大屯山、起飛 hud=true、飛行中按鈕 display:none。
+- 巴西/SC 字樣清除（zh-Hant）：Agudo → 賽嘉東南峰；巴西橫越 → 賽嘉橫越；Lagoa/Canelinha/Praia Mole/Joaquina/Barra da Lagoa/Morro da Lagoa/Galera/Campo da Galera → 賽嘉東坡/賽嘉北嶺/賽嘉南岸…；Hotel Fazenda、巴西利亞時間、Pico do Gavião 一併改掉。
+- 起飛場顯示名稱（abertura Fp.launches）：Lagoa da Conceição → 賽嘉東坡起飛場、Canelinha → 賽嘉北嶺起飛場、Praia Mole → 賽嘉南岸起飛場（id 不變）。
+- Cx 的 place：canelinha → 賽嘉北嶺、lagoa → 賽嘉東坡、praia-mole → 賽嘉南岸。
+- 重播卡片對應驗證：飛大屯山 + 都蘭山各一趟 → 列表 2 張卡，分別點擊各自播對（1,199 m / 1,240 m，failureHidden=true）。
+- bundle 換名：abertura-jXT5QeR3 / jogo-menu-AUj1-XpC / zh-Hant-XDKf3Hzw / replay-O2r5nl3x。

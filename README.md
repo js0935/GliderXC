@@ -59,6 +59,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File project\apk-project\build-ap
 ## 已完成修正與功能
 
 - 全螢幕、鎖定橫向、介面全繁體中文
+- 站點選擇器：右上角「站點」按鈕，17 個選項（賽嘉 + 16 站），飛行中自動隱藏
 - 移除 Google 登入；商店購買失敗視為已擁有；解鎖全部機翼／吊帶／類別
 - 移除「最新消息」、成績頁籤／排行榜、朋友區塊（保留個人檔案頁籤入口）
 - 16 站地形（賽嘉 + 15 站，含大屯山）、熱氣流、其他飛傘、站點專屬 objectives
