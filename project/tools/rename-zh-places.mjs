@@ -1,6 +1,6 @@
 // rename-zh-places.mjs — 把 zh-Hant 裡殘留的巴西地名換成賽嘉一帶的名字（只改翻譯值，不動 key）
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/zh-Hant-yuMxSgLu.js';
+const P = 'D:/GliderXC/site/assets/zh-Hant-XDKf3Hzw.js';
 let t = fs.readFileSync(P, 'utf8');
 const MAP = [
   ['Canelinha', '賽嘉北嶺'],

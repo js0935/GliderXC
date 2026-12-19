@@ -5,5 +5,5 @@ console.log("=== "+f.split("/").pop()+" pat="+pat+" @ "+i);
 if(i<0){console.log("not found");return}
 console.log(s.slice(Math.max(0,i-before),i+after).replace(/\n/g," "));
 };
-show("D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js","r=e.air;try{",120,400);
+show("D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js","r=e.air;try{",120,400);
 show("D:/GliderXC/site/assets/main-1dnvOzos.js","reliefWind:!1}",100,200);

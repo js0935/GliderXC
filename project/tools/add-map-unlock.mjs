@@ -24,11 +24,11 @@ if (sc.includes('cambirela')) {
 
 // ---------- 2) i18n：新地圖名稱 ----------
 const dicts = {
-  'abertura-4gjVubLe.js': { nome: 'Cambirela', sub: 'Queimado · todos os dias' },
+  'abertura-jXT5QeR3.js': { nome: 'Cambirela', sub: 'Queimado · todos os dias' },
   'en-zZIZZhu2.js':       { nome: 'Cambirela', sub: 'Queimado · every day' },
   'es-arPCsXGk.js':       { nome: 'Cambirela', sub: 'Queimado · todos los días' },
   'ja-2fxOGFrf.js':       { nome: 'カンビレーラ', sub: 'ケイマード · 全日' },
-  'zh-Hant-yuMxSgLu.js':           { nome: '坎比雷拉', sub: 'Queimado · 全日期' }
+  'zh-Hant-XDKf3Hzw.js':           { nome: '坎比雷拉', sub: 'Queimado · 全日期' }
 };
 for (const [f, t] of Object.entries(dicts)) {
   const p = `${A}/${f}`;

@@ -1,0 +1,134 @@
+/* site-picker.js — 站點切換器（離線版外掛）
+ * 在 mini.html 載入；右上角加一顆「站點」按鈕，點開選單可切換 16 個台灣飛行場。
+ * 切換方式：設定 localStorage 的 micro-glider.mini.rampa，然後以 ?pesquisa=<site>:<site>-rampa 重新載入。
+ * 賽嘉（預設）用 /mini.html（不帶參數）。
+ */
+(function () {
+  if (window.__gxSitePicker) return;
+  window.__gxSitePicker = true;
+
+  var SITES = [
+    ["", "賽嘉飛行場（屏東）"],
+    ["datunshan", "大屯山"],
+    ["dulan", "都蘭山"],
+    ["hehuanshan", "合歡山武嶺"],
+    ["lalashan", "拉拉山"],
+    ["wuzhishan", "五指山"],
+    ["liushishan", "六十石山"],
+    ["chikeshan", "赤科山"],
+    ["longpan", "龍磐公園"],
+    ["dagangshan", "大崗山"],
+    ["baguashan", "八卦山"],
+    ["mingde", "明德水庫"],
+    ["taimali", "太麻里金針山"],
+    ["luye", "鹿野高台"],
+    ["puli", "埔里虎頭山"],
+    ["waiao", "外澳飛行傘基地"],
+    ["wanli", "萬里翡翠灣"],
+  ];
+
+  function currentSite() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var v = q.get("pesquisa") || "";
+      if (!v) {
+        for (var k of q.keys()) {
+          if (k.indexOf("pesquisa-") === 0) { v = k.slice(9) + ":" + (q.get(k) || ""); break; }
+        }
+      }
+      var s = String(v).split(":")[0] || "";
+      if (!s) s = String(localStorage.getItem("micro-glider.mini.rampa") || "");
+      s = s.replace(/-rampa$/i, "");
+      if (s === "queimado" || s === "santa-catarina" || s === "sc") return "";
+      return s;
+    } catch (e) { return ""; }
+  }
+
+  function go(id) {
+    try {
+      if (id) localStorage.setItem("micro-glider.mini.rampa", id + "-rampa");
+      else localStorage.setItem("micro-glider.mini.rampa", "queimado");
+    } catch (e) {}
+    var base = location.pathname.replace(/[^/]*$/, "") || "/";
+    if (id) location.href = base + "mini.html?pesquisa=" + encodeURIComponent(id) + ":" + encodeURIComponent(id + "-rampa");
+    else location.href = base + "mini.html";
+  }
+
+  var css =
+    "#gx-sites-btn{position:fixed;top:10px;right:10px;z-index:2147483000;display:flex;align-items:center;gap:6px;" +
+    "padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(18,22,28,.72);" +
+    "color:#fff;font:600 13px/1.1 system-ui,-apple-system,'Noto Sans TC',sans-serif;cursor:pointer;backdrop-filter:blur(6px);" +
+    "-webkit-tap-highlight-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.35)}" +
+    "#gx-sites-btn:active{transform:scale(.97)}" +
+    "body.gx-flying #gx-sites-btn{display:none}" +
+    "#gx-sites-sheet{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;" +
+    "background:rgba(0,0,0,.55);font:14px/1.3 system-ui,-apple-system,'Noto Sans TC',sans-serif}" +
+    "#gx-sites-sheet.on{display:flex}" +
+    "#gx-sites-box{width:min(520px,92vw);max-height:82vh;overflow:auto;background:#12161c;color:#fff;border-radius:16px;" +
+    "padding:14px 14px 10px;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14)}" +
+    "#gx-sites-box h3{margin:2px 4px 10px;font-size:15px;font-weight:700;letter-spacing:.02em}" +
+    ".gx-site{display:block;width:100%;text-align:left;padding:11px 12px;margin:4px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);" +
+    "background:rgba(255,255,255,.06);color:#fff;font-size:14px;cursor:pointer}" +
+    ".gx-site.cur{border-color:#6ad07a;background:rgba(106,208,122,.18)}" +
+    ".gx-site:active{transform:scale(.99)}" +
+    ".gx-site-close{display:block;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;cursor:pointer}";
+
+  function boot() {
+    if (document.getElementById("gx-sites-btn")) return;
+    var st = document.createElement("style");
+    st.textContent = css;
+    document.head.appendChild(st);
+
+    var btn = document.createElement("button");
+    btn.id = "gx-sites-btn";
+    btn.type = "button";
+    btn.title = "切換飛行場";
+    btn.setAttribute("aria-label", "切換飛行場");
+    btn.textContent = "站點";
+    document.body.appendChild(btn);
+
+    var sheet = document.createElement("div");
+    sheet.id = "gx-sites-sheet";
+    var box = document.createElement("div");
+    box.id = "gx-sites-box";
+    var h = document.createElement("h3");
+    h.textContent = "選擇飛行場";
+    box.appendChild(h);
+    var cur = currentSite();
+    SITES.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gx-site" + (s[0] === cur ? " cur" : "");
+      b.textContent = s[1];
+      b.addEventListener("click", function () { sheet.classList.remove("on"); go(s[0]); });
+      box.appendChild(b);
+    });
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "gx-site-close";
+    close.textContent = "取消";
+    close.addEventListener("click", function () { sheet.classList.remove("on"); });
+    box.appendChild(close);
+    sheet.appendChild(box);
+    sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.classList.remove("on"); });
+    document.body.appendChild(sheet);
+
+    btn.addEventListener("click", function () { sheet.classList.add("on"); });
+
+    // 飛行中（#hud 顯示）隱藏站點按鈕
+    var hud = document.getElementById("hud");
+    function sync() {
+      var flying = hud && !hud.hidden;
+      document.body.classList.toggle("gx-flying", !!flying);
+      if (flying) sheet.classList.remove("on");
+    }
+    if (hud) {
+      try { new MutationObserver(sync).observe(hud, { attributes: true, attributeFilter: ["hidden", "style", "class"] }); } catch (e) {}
+    }
+    setInterval(sync, 1000);
+    sync();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

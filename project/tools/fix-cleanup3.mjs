@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js";
+const J="D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js";
 let t=fs.readFileSync(J,"utf8");
 let n=0;
 if(t.includes("k=ay(n,r,i,f,s)ee=ooe(")){t=t.replace("k=ay(n,r,i,f,s)ee=ooe(","k=ay(n,r,i,f,s);ee=ooe(");n++;}

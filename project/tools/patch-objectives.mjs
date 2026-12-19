@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const J="D:/GliderXC/site/assets/jogo-menu-uMYaKk92.js";
+const J="D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js";
 let t=fs.readFileSync(J,"utf8");
 let n=0;
 const a="function Tx(){return wx(I.id)??lx(I,en.taskId,vo(en.taskId)?.name??`Prova`)}var V=Tx(),";

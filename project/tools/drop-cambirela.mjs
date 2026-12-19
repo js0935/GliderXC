@@ -2,7 +2,7 @@
 // cambirela 是 `{...Fp, ...}` 展開出來的第二個巴西起飛場；Fp 改成賽嘉（台灣範圍）後，
 // 它的巴西座標就落在範圍外，引擎在啟動時驗證所有地區 → `rampa fora da região`，整個 App 卡在載入畫面。
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/abertura-4gjVubLe.js';
+const P = 'D:/GliderXC/site/assets/abertura-jXT5QeR3.js';
 let t = fs.readFileSync(P, 'utf8');
 const key = '"cambirela.json":';
 const i = t.indexOf(key);

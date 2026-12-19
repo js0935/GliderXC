@@ -1,2 +1,2 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/fontes-1UXh89V4.js","assets/rolldown-runtime-DK3Fl9T5.js","assets/fontes-BLJVXQaC.css"])))=>i.map(i=>d[i]);
-import{Ra as e,Ya as t}from"./abertura-4gjVubLe.js";async function n(n){let r=await e(n);return r===`ja`&&await t(()=>import(`./fontes-1UXh89V4.js`).then(e=>e.t),__vite__mapDeps([0,1,2])).catch(()=>void 0),r}export{n as t};
+import{Ra as e,Ya as t}from"./abertura-jXT5QeR3.js";async function n(n){let r=await e(n);return r===`ja`&&await t(()=>import(`./fontes-1UXh89V4.js`).then(e=>e.t),__vite__mapDeps([0,1,2])).catch(()=>void 0),r}export{n as t};

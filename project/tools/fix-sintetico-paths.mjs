@@ -36,7 +36,7 @@ fs.writeFileSync(BUNDLE, js, 'utf8');
 console.log(`top catalog → ${H20(catHash)}，Dt 同步`);
 
 // 同步 Vp 的 catalogSHA256
-const AB = `${SITE}/assets/abertura-4gjVubLe.js`;
+const AB = `${SITE}/assets/abertura-jXT5QeR3.js`;
 let ab = fs.readFileSync(AB, 'utf8');
 ab = ab.replace(/catalogSHA256:`[0-9a-f]{64}`,filesSHA256:`[0-9a-f]{64}`,files:4\}/, `catalogSHA256:\`${catHash}\`,filesSHA256:\`${catHash}\`,files:4}`);
 fs.writeFileSync(AB, ab, 'utf8');

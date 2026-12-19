@@ -7,7 +7,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const JOGO = `${SITE}/assets/jogo-menu-uMYaKk92.js`;
+const JOGO = `${SITE}/assets/jogo-menu-AUj1-XpC.js`;
 
 const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Cd-_07wP.js`, 'utf8');
 const dt = {};

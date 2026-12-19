@@ -2,7 +2,7 @@
 // 原本的任務是巴西的（Agudo/Falso Cume/Jomar/Canelinha），航點在地圖外。
 import fs from 'node:fs';
 const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js';
-const AB = 'D:/GliderXC/site/assets/abertura-4gjVubLe.js';
+const AB = 'D:/GliderXC/site/assets/abertura-jXT5QeR3.js';
 
 // 航點經緯度必須用「遊戲換算世界座標所用的原點」= 地圖定義的 origin（仍是巴西座標）
 const LAT0 = -27.7175, LON0 = -48.78;
