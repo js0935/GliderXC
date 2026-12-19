@@ -1,7 +1,7 @@
 // open-air-gate.mjs — 讓空氣場「已載入即可用」，不再等永遠不會到的熱氣流桶
 // hN.ready() 原本要 cover.ids 全部就緒 + 熱氣流桶對齊；原始資料的 cells 是空的，永遠不會成立。
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js';
+const P = 'D:/GliderXC/site/assets/jogo-menu-KMJ-CtTi.js';
 let t = fs.readFileSync(P, 'utf8');
 const FROM = 'ready(e,t,n,r=0){return xo.arFolga>=.5&&this.covered(e,t,n,r)&&this.cover.ids.every(e=>this.tiles.has(e))?!0:this.air.ready(e,t,n,r)}';
 const TO = 'ready(e,t,n,r=0){return this.tiles.size>0?!0:(xo.arFolga>=.5&&this.covered(e,t,n,r)&&this.cover.ids.every(e=>this.tiles.has(e))?!0:this.air.ready(e,t,n,r))}';

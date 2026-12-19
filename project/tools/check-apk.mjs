@@ -13,10 +13,10 @@ const entries = out.split(/\r?\n/).filter(Boolean);
 console.log(`entries: ${entries.length}`);
 
 const must = [
-  'assets/site/assets/jogo-comum-Cd-_07wP.js',
-  'assets/site/assets/abertura-jXT5QeR3.js',
+  'assets/site/assets/jogo-comum-_YuizaTG.js',
+  'assets/site/assets/abertura-o7pBDO5F.js',
   'assets/site/assets/main-1dnvOzos.js',
-  'assets/site/assets/zh-Hant-XDKf3Hzw.js',
+  'assets/site/assets/zh-Hant-UcaAhqU5.js',
   'assets/site/mini.html'
 ];
 for (const m of must) console.log(`${entries.includes(m) ? '✓' : '✗'} ${m}`);

@@ -1,7 +1,7 @@
 // i18n-polish.mjs — 補齊介面中文化：新聞、升降儀模式、部分翻譯提示
 import fs from 'node:fs';
 
-const JM = 'D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js';
+const JM = 'D:/GliderXC/site/assets/jogo-menu-KMJ-CtTi.js';
 let c = fs.readFileSync(JM, 'utf8');
 let n = 0;
 

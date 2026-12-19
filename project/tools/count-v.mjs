@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-const s=fs.readFileSync("D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js","utf8");
+const s=fs.readFileSync("D:/GliderXC/site/assets/jogo-menu-KMJ-CtTi.js","utf8");
 const re=/\bV\.(activities|place|map|distanceRecord)\b/g;
 let m,n=0;const at=[];
 while((m=re.exec(s))&&n<40){at.push(m.index+":"+m[0]);n++}

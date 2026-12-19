@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const DATA = `${SITE}/_data`;
-const BUNDLE = `${SITE}/assets/jogo-comum-Cd-_07wP.js`;
+const BUNDLE = `${SITE}/assets/jogo-comum-_YuizaTG.js`;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);
 const LAT = 22.785, LON = 120.655, ELEV = 825;   // 地圖原點 (0,0) 的地形高度

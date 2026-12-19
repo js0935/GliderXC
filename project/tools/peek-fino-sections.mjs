@@ -1,7 +1,7 @@
 // peek-fino-sections.mjs — 看原塊 B/C/D 段的統計，推用途
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-_YuizaTG.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

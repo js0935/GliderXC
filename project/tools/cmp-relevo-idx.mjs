@@ -1,7 +1,7 @@
 // cmp-relevo-idx.mjs — 比較原版與目前 relevo index 的 arquivos 條目格式
 import fs from 'node:fs';
 const DATA = 'D:/GliderXC/site/_data';
-const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js', 'utf8');
+const js = fs.readFileSync('D:/GliderXC/site/assets/jogo-comum-_YuizaTG.js', 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const dtOf = k => {
   const m = dt.match(new RegExp('[`"]' + k.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

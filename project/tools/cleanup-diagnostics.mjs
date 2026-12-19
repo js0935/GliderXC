@@ -1,8 +1,8 @@
 // cleanup-diagnostics.mjs — 收掉夜間調查用的診斷（console 噪音與 window.__air 參照）
 import fs from 'node:fs';
-const A = 'D:/GliderXC/site/assets/abertura-jXT5QeR3.js';
+const A = 'D:/GliderXC/site/assets/abertura-o7pBDO5F.js';
 const M = 'D:/GliderXC/site/assets/main-1dnvOzos.js';
-const J = 'D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js';
+const J = 'D:/GliderXC/site/assets/jogo-menu-KMJ-CtTi.js';
 
 const cut = (file, from, to, label) => {
   let t = fs.readFileSync(file, 'utf8');

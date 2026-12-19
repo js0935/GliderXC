@@ -1,6 +1,6 @@
 // instrument-tiled.mjs — 在地形分塊世界建立的 catch 裡印出真正的錯誤
 import fs from 'node:fs';
-const P = 'D:/GliderXC/site/assets/jogo-menu-AUj1-XpC.js';
+const P = 'D:/GliderXC/site/assets/jogo-menu-KMJ-CtTi.js';
 let t = fs.readFileSync(P, 'utf8');
 const FROM = '}catch(e){throw d.dispose(),e}}constructor(';
 const TO = '}catch(e){console.log(`[TILED] fail`,e&&e.message,e&&String(e.stack).slice(0,240));throw d.dispose(),e}}constructor(';

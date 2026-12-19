@@ -55,23 +55,23 @@
   }
 
   var css =
-    "#gx-sites-btn{position:fixed;top:10px;right:10px;z-index:2147483000;display:flex;align-items:center;gap:6px;" +
-    "padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(18,22,28,.72);" +
-    "color:#fff;font:600 13px/1.1 system-ui,-apple-system,'Noto Sans TC',sans-serif;cursor:pointer;backdrop-filter:blur(6px);" +
-    "-webkit-tap-highlight-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.35)}" +
+    "#gx-sites-btn{position:fixed;top:10px;right:10px;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:6px;" +
+    "min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(18,22,28,.72);" +
+    "color:#fff;font:600 14px/1.1 system-ui,-apple-system,'Noto Sans TC',sans-serif;cursor:pointer;backdrop-filter:blur(6px);" +
+    "touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.35)}" +
     "#gx-sites-btn:active{transform:scale(.97)}" +
-    "body.gx-flying #gx-sites-btn{display:none}" +
+    "body.gx-flying #gx-sites-btn,body.gx-busy #gx-sites-btn{display:none}" +
     "#gx-sites-sheet{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;" +
-    "background:rgba(0,0,0,.55);font:14px/1.3 system-ui,-apple-system,'Noto Sans TC',sans-serif}" +
+    "background:rgba(0,0,0,.55);font:15px/1.3 system-ui,-apple-system,'Noto Sans TC',sans-serif}" +
     "#gx-sites-sheet.on{display:flex}" +
     "#gx-sites-box{width:min(520px,92vw);max-height:82vh;overflow:auto;background:#12161c;color:#fff;border-radius:16px;" +
     "padding:14px 14px 10px;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14)}" +
-    "#gx-sites-box h3{margin:2px 4px 10px;font-size:15px;font-weight:700;letter-spacing:.02em}" +
-    ".gx-site{display:block;width:100%;text-align:left;padding:11px 12px;margin:4px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);" +
-    "background:rgba(255,255,255,.06);color:#fff;font-size:14px;cursor:pointer}" +
+    "#gx-sites-box h3{margin:2px 4px 10px;font-size:16px;font-weight:700;letter-spacing:.02em}" +
+    ".gx-site{display:block;width:100%;min-height:46px;text-align:left;padding:12px 14px;margin:5px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);" +
+    "background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer;touch-action:manipulation}" +
     ".gx-site.cur{border-color:#6ad07a;background:rgba(106,208,122,.18)}" +
     ".gx-site:active{transform:scale(.99)}" +
-    ".gx-site-close{display:block;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;cursor:pointer}";
+    ".gx-site-close{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px;border-radius:10px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:14px;cursor:pointer;touch-action:manipulation}";
 
   function boot() {
     if (document.getElementById("gx-sites-btn")) return;
@@ -115,17 +115,37 @@
 
     btn.addEventListener("click", function () { sheet.classList.add("on"); });
 
-    // 飛行中（#hud 顯示）隱藏站點按鈕
+    // 飛行中（#hud 顯示）或右上角有其他按鈕（全螢幕角按鈕／關閉鈕／選項鈕…）時隱藏站點按鈕，避免重疊
     var hud = document.getElementById("hud");
+    var CANDS = ".sc-corner, .dia-fechar, .opt-close, .fm-close, .lb-panel, .look-sheet, .gw-back, .hud-menu-toggle, .opt-open, .rp-entry";
+    function overlapsTopRight() {
+      var vw = window.innerWidth || 1280;
+      var box = { l: vw - 100, t: 6, r: vw, b: 64 };
+      var els = document.querySelectorAll(CANDS);
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        var r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        var s = getComputedStyle(e);
+        if (s.visibility === "hidden" || s.display === "none" || Number(s.opacity) === 0) continue;
+        if (!(r.right < box.l || r.left > box.r || r.bottom < box.t || r.top > box.b)) return true;
+      }
+      return false;
+    }
     function sync() {
       var flying = hud && !hud.hidden;
+      var busy = flying || overlapsTopRight();
       document.body.classList.toggle("gx-flying", !!flying);
-      if (flying) sheet.classList.remove("on");
+      document.body.classList.toggle("gx-busy", !!busy);
+      if (busy) sheet.classList.remove("on");
     }
     if (hud) {
       try { new MutationObserver(sync).observe(hud, { attributes: true, attributeFilter: ["hidden", "style", "class"] }); } catch (e) {}
     }
-    setInterval(sync, 1000);
+    try {
+      new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] });
+    } catch (e) {}
+    setInterval(sync, 800);
     sync();
   }
 

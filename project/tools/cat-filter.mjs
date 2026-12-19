@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Cd-_07wP.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-_YuizaTG.js`, 'utf8');
 const dt = js.match(/Dt=\{([^}]*)\}/)[1];
 const [bucket, prefix = ''] = process.argv.slice(2);
 const m = dt.match(new RegExp('[`"]' + bucket.replace(/\//g, '\\/') + '[`"]:`([0-9a-f]{64})`'));

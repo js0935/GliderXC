@@ -2,8 +2,8 @@
 // 否則 km(Vp) 會把條目濾掉 → jm 空 → Nm() 拋「Rampa regional desconhecida」
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const P = 'D:/GliderXC/site/assets/abertura-jXT5QeR3.js';
-const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js';
+const P = 'D:/GliderXC/site/assets/abertura-o7pBDO5F.js';
+const BUNDLE = 'D:/GliderXC/site/assets/jogo-comum-_YuizaTG.js';
 const DATA = 'D:/GliderXC/site/_data';
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 const H20 = h => h.slice(0, 20);

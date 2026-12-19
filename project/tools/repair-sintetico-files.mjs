@@ -37,7 +37,7 @@ fs.mkdirSync(gDir, { recursive: true });
 fs.writeFileSync(`${gDir}/game.json`, gBuf);
 
 // 3) 檢查 sintetico 三個 catalog 引用的 hash 與實際檔案一致
-const js = fs.readFileSync(`${SITE}/assets/jogo-comum-Cd-_07wP.js`, 'utf8');
+const js = fs.readFileSync(`${SITE}/assets/jogo-comum-_YuizaTG.js`, 'utf8');
 for (const bucket of ['research/sintetico', 'research/sintetico/regions/queimado', 'research/sintetico/days/2026-09-16']) {
   const m = js.match(new RegExp('(?:`|")' + bucket.replace(/\//g, '\\/') + '(?:`|"):`([0-9a-f]{64})`'));
   if (!m) { console.log('缺 Dt: ' + bucket); continue; }

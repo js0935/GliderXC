@@ -4,7 +4,7 @@ for(const site of ["sintetico","luye","hehuanshan","dulan"]){
   const rj=fs.existsSync(dir+"/region.json")?null:null;
   // region.json 不在 _sites（我們沒複製），改讀 _data 裡 research/<site>/regions/queimado/region.json
   const DATA="D:/GliderXC/site/_data";
-  const js=fs.readFileSync("D:/GliderXC/site/assets/jogo-comum-Cd-_07wP.js","utf8");
+  const js=fs.readFileSync("D:/GliderXC/site/assets/jogo-comum-_YuizaTG.js","utf8");
   const dt={};
   for(const pair of js.match(/Dt=\{([^}]*)\}/)[1].split(",")){
     const m=pair.match(/^\s*[`"]([^`"]+)[`"]\s*:\s*[`"]([0-9a-f]{64})[`"]\s*$/);
