@@ -55,7 +55,7 @@
   }
 
   var css =
-    "#gx-sites-btn{position:fixed;top:10px;right:10px;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:6px;" +
+    "#gx-sites-btn{position:fixed;top:74px;right:10px;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:6px;" +
     "min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(18,22,28,.72);" +
     "color:#fff;font:600 14px/1.1 system-ui,-apple-system,'Noto Sans TC',sans-serif;cursor:pointer;backdrop-filter:blur(6px);" +
     "touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.35)}" +
@@ -115,12 +115,12 @@
 
     btn.addEventListener("click", function () { sheet.classList.add("on"); });
 
-    // 飛行中（#hud 顯示）或右上角有其他按鈕（全螢幕角按鈕／關閉鈕／選項鈕…）時隱藏站點按鈕，避免重疊
+    // 飛行中（#hud 顯示）或右側按鈕區（全螢幕角按鈕／關閉鈕／選項鈕…）有重疊時隱藏站點按鈕
     var hud = document.getElementById("hud");
-    var CANDS = ".sc-corner, .dia-fechar, .opt-close, .fm-close, .lb-panel, .look-sheet, .gw-back, .hud-menu-toggle, .opt-open, .rp-entry";
+    var CANDS = ".sc-corner, .dia-fechar, .opt-close, .fm-close, .lb-panel, .look-sheet, .gw-back, .hud-menu-toggle, .opt-open, .rp-entry, .dia-rampa, .opt-tile, .opt-nav";
     function overlapsTopRight() {
       var vw = window.innerWidth || 1280;
-      var box = { l: vw - 100, t: 6, r: vw, b: 64 };
+      var box = { l: vw - 100, t: 70, r: vw, b: 122 };
       var els = document.querySelectorAll(CANDS);
       for (var i = 0; i < els.length; i++) {
         var e = els[i];
