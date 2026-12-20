@@ -937,3 +937,11 @@ OK
 - APK v6：2.49 GB（02:57），桌面已覆蓋；site-picker.js 在、0 個 taipei101、datunshan 131 檔
 - 乾淨重建（verify-clean.ps1）再跑一次：通過；乾淨 clone（8702）用站點選擇器切大屯山起飛 hud=true、0 個 4xx
 - GitHub Release `v1.0-apk`：APK 因單檔 2 GiB 上限切成 .001（1.27 GB）＋ .002（1.22 GB）＋ JOIN-README.txt；整支 APK sha256 477ede40…9327a4
+
+## 2026-12-20 站點按鈕位置修正（APK v7）
+
+- 問題：原本按鈕放右上 top:10 right:10，App 開機完成後 `.sc-corner`（全螢幕鈕）出現在右上 [1207,24,53,44] → 重疊判定把站點按鈕藏起來（起始畫面按鈕消失）。改放左上 top:10 left:10 又壓到品牌 logo（ui-brand [38,40,64,41]）。
+- 解法：按鈕改放右上角下方 `top:74px; right:10px`（起始畫面／地圖頁該位置都空），重疊判定框改 {l:vw-100,t:70,r:vw,b:122}；dia／選項頁仍自動隱藏。
+- 驗證：起始／地圖頁按鈕可見且 0 重疊、dia／選項頁隱藏；roundtrip 賽嘉→大屯山→都蘭山→賽嘉→合歡山 全部切對、hud=true、0 log，1280×720 與 844×390 都過；小視窗 sheet 高 320、每項 46 px。
+- mini.html 的 script src 加 `?v=2` 防舊快取。
+- APK v7：2.49 GB（20:02），桌面已覆蓋，sha256 072c2669…bdfc0；release v1.0-apk 分段檔已更新（--clobber）。
